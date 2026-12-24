@@ -1,0 +1,268 @@
+
+/* =====================================
+   LEARNHUB - COURSE DETAILS PAGE
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f6fc;
+    color: #20243a;
+}
+
+/* MAIN CONTENT */
+
+.course-details-content {
+    width: 100%;
+    margin-left: 0;
+    padding: 100px 35px 35px;
+    min-height: 100vh;
+    transition: margin-left 0.3s ease, width 0.3s ease;
+}
+
+/* SIDEBAR OPEN */
+
+body.sidebar-open .course-details-content {
+    margin-left: 270px;
+    width: calc(100% - 270px);
+}
+
+/* COURSE HEADER */
+
+.course-details-header {
+    background: linear-gradient(135deg, #3446a5, #6576d9);
+    color: #ffffff;
+    padding: 35px;
+    border-radius: 16px;
+}
+
+.back-to-courses {
+    display: inline-block;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 13px;
+    margin-bottom: 30px;
+    opacity: 0.9;
+}
+
+.back-to-courses:hover {
+    opacity: 1;
+    text-decoration: underline;
+}
+
+.course-details-label {
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+    opacity: 0.85;
+}
+
+.course-details-header h1 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.course-details-header > p:last-child {
+    font-size: 15px;
+    line-height: 1.7;
+    max-width: 700px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 700px) {
+
+    .course-details-content {
+        margin-left: 0;
+        width: 100%;
+        padding: 90px 20px 20px;
+    }
+
+    body.sidebar-open .course-details-content {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .course-details-header {
+        padding: 25px 20px;
+    }
+
+    .course-details-header h1 {
+        font-size: 24px;
+    }
+}
+
+/* =====================================
+   COURSE LEARNING SECTION
+===================================== */
+
+.course-learning-section {
+    margin-top: 35px;
+}
+
+.section-heading {
+    margin-bottom: 22px;
+}
+
+.section-heading h2 {
+    font-size: 24px;
+    color: #20243a;
+    margin-bottom: 8px;
+}
+
+.section-heading p {
+    font-size: 14px;
+    color: #777d91;
+}
+
+/* LANGUAGE GRID */
+
+.language-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+/* LANGUAGE CARD */
+
+.language-card {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 14px;
+    border: 1px solid #e8eaf2;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+    transition: 0.3s ease;
+}
+
+.language-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+}
+
+.language-card h3 {
+    font-size: 19px;
+    margin-bottom: 10px;
+    color: #303b80;
+}
+
+.language-card p {
+    font-size: 14px;
+    color: #777d91;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+/* BUTTON */
+
+.language-btn {
+    background: #5265c5;
+    color: #ffffff;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.language-btn:hover {
+    background: #394da9;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+    .language-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =====================================
+   LANGUAGE LECTURES SECTION
+===================================== */
+
+.language-lectures-section {
+    margin-top: 35px;
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 14px;
+    border: 1px solid #e8eaf2;
+}
+
+.back-language-btn {
+    background: transparent;
+    border: none;
+    color: #5265c5;
+    font-size: 14px;
+    cursor: pointer;
+    margin-bottom: 22px;
+}
+
+.language-lectures-section h2 {
+    font-size: 24px;
+    margin-bottom: 8px;
+    color: #303b80;
+}
+
+.language-lectures-section > p {
+    color: #777d91;
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+.chapter-list {
+    display: grid;
+    gap: 14px;
+}
+
+.chapter-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 18px;
+    background: #f7f8fd;
+    border: 1px solid #e8eaf2;
+    border-radius: 10px;
+}
+
+.chapter-card h3 {
+    font-size: 15px;
+    margin-bottom: 5px;
+    color: #303b80;
+}
+
+.chapter-card p {
+    font-size: 13px;
+    color: #777d91;
+}
+
+.watch-lecture-btn {
+    background: #5265c5;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 7px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.watch-lecture-btn:hover {
+    background: #394da9;
+}
+
+@media (max-width: 600px) {
+    .language-lectures-section {
+        padding: 20px;
+    }
+
+    .chapter-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

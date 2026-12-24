@@ -1,0 +1,236 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.profile-page {
+    padding: 100px 35px 35px;
+    width: 100%;
+}
+
+.page-heading {
+    margin-bottom: 25px;
+}
+
+.page-heading h1 {
+    font-size: 28px;
+    color: #20243a;
+    margin-bottom: 8px;
+}
+
+.page-heading p {
+    color: #777;
+    font-size: 14px;
+}
+
+.profile-card {
+    background: #fff;
+    padding: 25px;
+    border-radius: 14px;
+    margin-bottom: 22px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+}
+
+.profile-card h2 {
+    font-size: 19px;
+    color: #20243a;
+    margin-bottom: 22px;
+}
+
+.photo-section {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.photo-section img {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #e5e9f5;
+}
+
+.photo-section p {
+    color: #888;
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+.upload-btn,
+.remove-btn {
+    display: inline-block;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 13px;
+    margin-right: 7px;
+}
+
+.upload-btn {
+    background: #253b80;
+    color: white;
+}
+
+.remove-btn {
+    background: #f0f1f5;
+    color: #444;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #444;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dce0eb;
+    border-radius: 7px;
+    outline: none;
+    background: #fff;
+    font-size: 14px;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #3454a4;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.form-actions button {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.cancel-btn {
+    background: #e9ebf1;
+    color: #333;
+}
+
+.save-btn {
+    background: #253b80;
+    color: white;
+}
+
+@media (max-width: 700px) {
+    .profile-page {
+        padding: 90px 16px 25px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-card {
+        padding: 18px;
+    }
+
+    .photo-section {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+
+/* =====================================
+   CHANGE PASSWORD SECTION
+===================================== */
+
+.password-field {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+}
+
+.password-field input {
+    flex: 1;
+    min-width: 0;
+}
+
+.toggle-password {
+    padding: 10px 14px;
+    border: 1px solid #d5dbea;
+    border-radius: 7px;
+    background: #f4f6fb;
+    color: #26345c;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.toggle-password:hover {
+    background: #e7ebf5;
+}
+
+#updatePasswordBtn {
+    padding: 11px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #3446a5;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 12px;
+}
+
+#updatePasswordBtn:hover {
+    background: #263783;
+}
+
+#passwordMessage {
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+
+/* =====================================
+   PASSWORD VALIDATION MESSAGE
+===================================== */
+
+#passwordMessage {
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 12px;
+    line-height: 1.5;
+    color: #3446a5;
+}
+
+#passwordMessage:empty {
+    display: none;
+}
+
+#passwordMessage.error {
+    color: #dc2626;
+}
+
+#passwordMessage.success {
+    color: #15803d;
+}
+

@@ -1,0 +1,361 @@
+
+/* ==========================================
+   LEARNHUB MAIN LAYOUT CSS
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f7fc;
+    color: #20243a;
+}
+
+/* ==========================================
+   TOP NAVBAR
+========================================== */
+
+.top-navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 70px;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    padding: 0 25px;
+    gap: 22px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    z-index: 1002;
+}
+
+.hamburger-btn {
+    width: 42px;
+    height: 42px;
+    border: none;
+    background: #f0f3ff;
+    color: #315cf5;
+    border-radius: 9px;
+    font-size: 19px;
+    cursor: pointer;
+}
+
+.navbar-brand {
+    font-size: 23px;
+    font-weight: bold;
+    color: #315cf5;
+    text-decoration: none;
+}
+
+.navbar-right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.navbar-page-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #343b50;
+}
+
+.notification-btn,
+.navbar-avatar {
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background: #f0f3ff;
+    color: #315cf5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+/* ==========================================
+   SIDEBAR
+========================================== */
+
+.learnhub-sidebar {
+    position: fixed;
+    top: 70px;
+    left: 0;
+    width: 270px;
+    height: calc(100vh - 70px);
+    background: linear-gradient(180deg, #172554, #101a3a);
+    color: white;
+    padding: 22px 15px;
+    overflow-y: auto;
+
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+
+    z-index: 1001;
+}
+
+.learnhub-sidebar.open {
+    transform: translateX(0);
+}
+
+/* ==========================================
+   PROFILE
+========================================== */
+
+.sidebar-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 5px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Sidebar Profile Photo */
+.student-avatar {
+    width: 45px;
+    height: 45px;
+    min-width: 45px;
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+.student-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Top Navbar Profile Photo */
+.navbar-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+.navbar-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.student-details {
+    min-width: 0;
+}
+
+.student-details h2 {
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.student-details p {
+    font-size: 11px;
+    color: #b9c4e5;
+    margin-bottom: 3px;
+}
+
+.student-details a {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: 11px;
+    color: #91b4ff;
+    text-decoration: none;
+}
+
+.profile-arrow {
+    margin-left: auto;
+    font-size: 12px;
+}
+
+/* ==========================================
+   SEARCH
+========================================== */
+
+.sidebar-search {
+    height: 42px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 12px;
+    margin: 20px 0;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    color: #c7d2fe;
+}
+
+.sidebar-search input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: white;
+    font-size: 12px;
+}
+
+.sidebar-search input::placeholder {
+    color: #b4bfdc;
+}
+
+/* ==========================================
+   SIDEBAR MENU
+========================================== */
+
+.sidebar-section {
+    margin-bottom: 23px;
+}
+
+.sidebar-section h3 {
+    color: #8f9dc5;
+    font-size: 10px;
+    letter-spacing: 1px;
+    margin: 0 0 10px 10px;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-height: 43px;
+    padding: 11px 12px;
+    margin-bottom: 5px;
+    color: #d5def7;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 13px;
+    transition: 0.2s ease;
+}
+
+.sidebar-link i {
+    width: 18px;
+    text-align: center;
+    font-size: 15px;
+}
+
+.sidebar-link:hover,
+.sidebar-link.active {
+    background: #315cf5;
+    color: #ffffff;
+}
+
+.search-hidden {
+    display: none !important;
+}
+
+/* ==========================================
+   SIGN OUT
+========================================== */
+
+.sidebar-bottom {
+    margin-top: 25px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.sidebar-signout {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 12px;
+    background: transparent;
+    border: none;
+    color: #ffb4b4;
+    font-size: 13px;
+    cursor: pointer;
+    text-align: left;
+    border-radius: 8px;
+}
+
+.sidebar-signout:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* ==========================================
+   PUSH LAYOUT - DESKTOP
+========================================== */
+
+.dashboard-content {
+    width: 100%;
+    margin-left: 0;
+    padding-top: 100px;
+    transition:
+        margin-left 0.3s ease,
+        width 0.3s ease;
+}
+
+/* Sidebar open: push dashboard */
+
+body.sidebar-open .dashboard-content {
+    margin-left: 270px;
+    width: calc(100% - 270px);
+}
+
+/* Overlay is not needed on desktop */
+
+.sidebar-overlay {
+    display: none;
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 700px) {
+
+    .top-navbar {
+        padding: 0 14px;
+        gap: 12px;
+    }
+
+    .navbar-brand {
+        font-size: 20px;
+    }
+
+    .navbar-page-title {
+        display: none;
+    }
+
+    .navbar-right {
+        gap: 12px;
+    }
+
+    .learnhub-sidebar {
+        width: 270px;
+        z-index: 1004;
+    }
+
+    /* On small screens use overlay instead of push */
+
+    body.sidebar-open .dashboard-content {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .sidebar-overlay.show {
+        display: block;
+        position: fixed;
+        inset: 70px 0 0;
+        background: rgba(0, 0, 0, 0.45);
+        z-index: 1003;
+    }
+}
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .learnhub-sidebar,
+    .dashboard-content {
+        transition: none;
+    }
+}

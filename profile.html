@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | LearnHub</title>
+    <link rel="stylesheet" href="profile.css">
+</head>
+<body>
+
+    <!-- Shared Navbar and Sidebar -->
+    <div id="navbarRoot"></div>
+
+    <main class="dashboard-content profile-page">
+
+        <div class="page-heading">
+            <h1>My Profile</h1>
+            <p>Manage your personal and academic information.</p>
+        </div>
+
+        <form id="profileForm">
+
+            <section class="profile-card">
+
+                <h2>Profile Photo</h2>
+
+                <div class="photo-section">
+                    <img id="profilePreview"
+                         src="https://placehold.co/120x120?text=Profile"
+                         alt="Profile Photo">
+
+                    <div>
+                        <label for="profilePhoto" class="upload-btn">
+                            Upload Photo
+                        </label>
+                        <input type="file" id="profilePhoto"
+                               accept="image/*" hidden>
+                        <button type="button" id="removePhoto"
+                                class="remove-btn">
+                            Remove Photo
+                        </button>
+                        <p>Choose an image from your device.</p>
+                    </div>
+                </div>
+
+            </section>
+
+            <section class="profile-card">
+
+                <h2>Personal Information</h2>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="fullName"
+                               placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" id="email"
+                               placeholder="Enter your email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Mobile Number</label>
+                        <input type="tel" id="mobile"
+                               placeholder="Enter mobile number">
+                    </div>
+
+                </div>
+
+            </section>
+
+            <section class="profile-card">
+
+                <h2>Academic Information</h2>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>College Name</label>
+                        <input type="text" id="college"
+                               placeholder="Enter college name">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Enrollment Number</label>
+                        <input type="text" id="enrollment"
+                               placeholder="Enter enrollment number">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Course</label>
+                        <input type="text" id="course"
+                               placeholder="e.g. B.Tech">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Branch</label>
+                        <input type="text" id="branch"
+                               placeholder="e.g. Computer Science">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Admission Year</label>
+                        <input type="number" id="admissionYear"
+                               placeholder="e.g. 2025">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Current Year</label>
+                        <select id="currentYear">
+                            <option value="">Select Year</option>
+                            <option>1st Year</option>
+                            <option>2nd Year</option>
+                            <option>3rd Year</option>
+                            <option>4th Year</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Current Semester</label>
+                        <select id="semester">
+                            <option value="">Select Semester</option>
+                            <option>1st Semester</option>
+                            <option>2nd Semester</option>
+                            <option>3rd Semester</option>
+                            <option>4th Semester</option>
+                            <option>5th Semester</option>
+                            <option>6th Semester</option>
+                            <option>7th Semester</option>
+                            <option>8th Semester</option>
+                        </select>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+<!-- =====================================
+     CHANGE PASSWORD SECTION
+===================================== -->
+
+<section class="profile-section">
+
+    <h2>Change Password</h2>
+    <p>Update your account password securely.</p>
+
+    <div class="form-group">
+        <label for="currentPassword">Current Password</label>
+        <div class="password-field">
+            <input
+                type="password"
+                id="currentPassword"
+                placeholder="Enter current password"
+                autocomplete="current-password"
+            >
+            <button type="button"
+                    class="toggle-password"
+                    data-target="currentPassword">
+                Show
+            </button>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label for="newPassword">New Password</label>
+        <div class="password-field">
+            <input
+                type="password"
+                id="newPassword"
+                placeholder="Enter new password"
+                autocomplete="new-password"
+            >
+            <button type="button"
+                    class="toggle-password"
+                    data-target="newPassword">
+                Show
+            </button>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label for="confirmNewPassword">Confirm New Password</label>
+        <div class="password-field">
+            <input
+                type="password"
+                id="confirmNewPassword"
+                placeholder="Confirm new password"
+                autocomplete="new-password"
+            >
+            <button type="button"
+                    class="toggle-password"
+                    data-target="confirmNewPassword">
+                Show
+            </button>
+        </div>
+    </div>
+
+    <button type="button" id="updatePasswordBtn">
+        Update Password
+    </button>
+
+    <p id="passwordMessage" aria-live="polite"></p>
+
+</section>
+
+
+            <div class="form-actions">
+                <button type="reset" class="cancel-btn">
+                    Cancel
+                </button>
+
+                <button type="submit" class="save-btn">
+                    Save Changes
+                </button>
+            </div>
+
+        </form>
+
+    </main>
+
+    <script src="main-layout.js"></script>
+    <script src="profile.js"></script>
+
+</body>
+</html>

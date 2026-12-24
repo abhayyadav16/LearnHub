@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnHub Main Layout</title>
+    <link rel="stylesheet" href="main-layout.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- =================================
+         TOP NAVBAR
+    ================================== -->
+
+    <header class="top-navbar">
+
+        <button class="hamburger-btn"
+            id="menuToggle"
+            type="button"
+            aria-label="Open navigation"
+            aria-expanded="false">
+
+            <i class="fa-solid fa-bars"></i>
+
+        </button>
+
+        <a href="dashboard.html" class="navbar-brand">
+            LearnHub
+        </a>
+
+        <div class="navbar-right">
+
+            <span class="navbar-page-title" id="navbarPageTitle">
+                Dashboard
+            </span>
+
+            <button class="notification-btn"
+                type="button"
+                aria-label="Notifications">
+
+                <i class="fa-regular fa-bell"></i>
+
+            </button>
+
+            <a href="profile.html"
+    class="navbar-avatar"
+    aria-label="Student profile">
+
+    <img id="navbarStudentPhoto"
+         src="https://placehold.co/100x100?text=User"
+         alt="Student">
+
+</a>
+
+        </div>
+
+    </header>
+
+
+    <!-- =================================
+         SIDEBAR OVERLAY
+    ================================== -->
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+
+    <!-- =================================
+         SIDEBAR
+    ================================== -->
+
+    <aside class="learnhub-sidebar" id="learnhubSidebar">
+
+        <!-- STUDENT PROFILE -->
+
+        <div class="sidebar-profile">
+
+            <div class="student-avatar">
+    <img id="sidebarStudentPhoto"
+         src="https://placehold.co/100x100?text=User"
+         alt="Student Profile">
+</div>
+            <div class="student-details">
+
+                <h2 id="sidebarStudentName">
+                    Student Name
+                </h2>
+
+                <p>Enrollment No:</p>
+
+                <p id="sidebarEnrollment">
+                    24CSE000
+                </p>
+
+                <a href="profile.html">
+                    View Profile
+                </a>
+
+            </div>
+
+            <i class="fa-solid fa-chevron-down profile-arrow"></i>
+
+        </div>
+
+
+        <!-- SEARCH -->
+
+        <div class="sidebar-search">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input
+                type="search"
+                id="sidebarSearch"
+                placeholder="Search anything..."
+                autocomplete="off"
+                aria-label="Search menu items">
+
+        </div>
+
+
+        <!-- MAIN MENU -->
+
+        <div class="sidebar-section">
+
+            <h3>MAIN MENU</h3>
+
+            <a href="dashboard.html"
+                class="sidebar-link"
+                data-page="dashboard">
+
+                <i class="fa-solid fa-table-columns"></i>
+                <span>Dashboard</span>
+
+            </a>
+
+            <a href="courses.html"
+                class="sidebar-link"
+                data-page="courses">
+
+                <i class="fa-solid fa-layer-group"></i>
+                <span>My Courses</span>
+
+            </a>
+
+            <a href="dashboard.html#dailyStreak"
+   class="sidebar-link"
+   data-page="streak">
+
+    <i class="fa-solid fa-fire"></i>
+    <span>Daily Learning Streak</span>
+
+</a>
+        </div>
+
+
+        <!-- LEARNING & PRACTICE -->
+
+        <div class="sidebar-section">
+
+            <h3>LEARNING &amp; PRACTICE</h3>
+
+            <a href="coding.html"
+                class="sidebar-link"
+                data-page="coding">
+
+                <i class="fa-solid fa-laptop-code"></i>
+                <span>Coding Practice</span>
+
+            </a>
+
+            <a href="ai-tutorial.html"
+                class="sidebar-link"
+                data-page="ai-tutorial">
+
+                <i class="fa-solid fa-robot"></i>
+                <span>AI Tutorial</span>
+
+            </a>
+
+        </div>
+
+
+        <!-- ACHIEVEMENT -->
+
+        <div class="sidebar-section">
+
+            <h3>ACHIEVEMENT</h3>
+
+            <a href="progress.html"
+                class="sidebar-link"
+                data-page="progress">
+
+                <i class="fa-solid fa-chart-line"></i>
+                <span>My Progress</span>
+
+            </a>
+
+            <a href="completed-lessons.html"
+                class="sidebar-link"
+                data-page="completed-lessons">
+
+                <i class="fa-solid fa-book-open-reader"></i>
+                <span>Completed Lessons</span>
+
+            </a>
+
+        </div>
+
+
+        <!-- SIGN OUT -->
+
+        <div class="sidebar-bottom">
+
+            <button class="sidebar-signout"
+                id="sidebarSignOut"
+                type="button">
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Sign Out</span>
+
+            </button>
+
+        </div>
+
+    </aside>
+<script src="main-layout.js"></script>
+    
+
+</body>
+</html>

@@ -1,0 +1,353 @@
+
+/* =====================================
+   LEARNHUB - COURSES PAGE
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f6fc;
+    color: #20243a;
+}
+
+/* MAIN CONTENT */
+
+
+.courses-content {
+    width: 100%;
+    margin-left: 0;
+    padding: 100px 35px 35px;
+    min-height: 100vh;
+    transition:
+        margin-left 0.3s ease,
+        width 0.3s ease;
+}
+
+/* Sidebar open: push courses content */
+
+body.sidebar-open .courses-content {
+    margin-left: 270px;
+    width: calc(100% - 270px);
+}
+
+
+/* PAGE HEADER */
+
+.courses-header {
+    background: linear-gradient(135deg, #3446a5, #6576d9);
+    color: white;
+    padding: 35px;
+    border-radius: 16px;
+    margin-bottom: 30px;
+}
+
+.page-label {
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+    opacity: 0.85;
+}
+
+.courses-header h1 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.courses-header p:last-child {
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    .courses-content {
+        margin-left: 0;
+        padding: 20px;
+    }
+
+    .courses-header {
+        padding: 25px 20px;
+    }
+
+    .courses-header h1 {
+        font-size: 24px;
+    }
+}
+
+/* =====================================
+   SIDEBAR PUSH - COURSES PAGE
+===================================== */
+
+body.sidebar-open .courses-content {
+    margin-left: 270px;
+    width: calc(100% - 270px);
+}
+
+@media (max-width: 768px) {
+    .courses-content {
+        margin-left: 0;
+        width: 100%;
+        padding: 90px 20px 20px;
+    }
+}
+
+@media (max-width: 700px) {
+    body.sidebar-open .courses-content {
+        margin-left: 0;
+        width: 100%;
+    }
+}
+
+/* =====================================
+   COURSE SEARCH
+===================================== */
+
+.course-search-section {
+    margin-bottom: 35px;
+}
+
+.course-search-box {
+    width: 100%;
+    max-width: 650px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 0 18px;
+    background: #ffffff;
+    border: 1px solid #e2e6f0;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(30, 45, 90, 0.04);
+}
+
+.course-search-box i {
+    color: #7b849b;
+    font-size: 16px;
+}
+
+.course-search-box input {
+    width: 100%;
+    height: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #20243a;
+    font-size: 14px;
+}
+
+.course-search-box input::placeholder {
+    color: #9ba3b5;
+}
+
+/* =====================================
+   COURSE CATEGORIES
+===================================== */
+
+.course-categories-section {
+    margin-bottom: 35px;
+}
+
+.courses-section-heading {
+    margin-bottom: 18px;
+}
+
+.courses-section-heading h2 {
+    font-size: 21px;
+    color: #20243a;
+    margin-bottom: 7px;
+}
+
+.courses-section-heading p {
+    font-size: 14px;
+    color: #7b849b;
+    line-height: 1.5;
+}
+
+.category-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.category-btn {
+    padding: 11px 19px;
+    border: 1px solid #e0e5f0;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #505a72;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.category-btn:hover {
+    border-color: #3446a5;
+    color: #3446a5;
+}
+
+.category-btn.active {
+    background: #3446a5;
+    border-color: #3446a5;
+    color: #ffffff;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 550px) {
+    .category-buttons {
+        gap: 9px;
+    }
+
+    .category-btn {
+        padding: 10px 13px;
+        font-size: 12px;
+    }
+}
+
+
+/* =====================================
+   AVAILABLE COURSES
+===================================== */
+
+.available-courses-section {
+    margin-bottom: 40px;
+}
+
+.course-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.course-card {
+    background: #ffffff;
+    border: 1px solid #e7eaf2;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(30, 45, 90, 0.04);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.course-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 9px 24px rgba(30, 45, 90, 0.10);
+}
+
+/* COURSE ICON */
+
+.course-card-icon {
+    height: 125px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 42px;
+}
+
+.programming-icon {
+    background: #e9edff;
+    color: #4058c7;
+}
+
+.web-icon {
+    background: #e4f7f2;
+    color: #168c70;
+}
+
+.core-icon {
+    background: #fff0df;
+    color: #d47a20;
+}
+
+.placement-icon {
+    background: #f2eaff;
+    color: #8552c5;
+}
+
+/* COURSE DETAILS */
+
+.course-card-body {
+    padding: 22px;
+}
+
+.course-tag {
+    display: inline-block;
+    padding: 6px 10px;
+    background: #eef1ff;
+    color: #4058c7;
+    font-size: 11px;
+    font-weight: 600;
+    border-radius: 5px;
+    margin-bottom: 13px;
+}
+
+.course-card-body h3 {
+    font-size: 18px;
+    color: #20243a;
+    margin-bottom: 10px;
+}
+
+.course-card-body p {
+    color: #7b849b;
+    font-size: 13px;
+    line-height: 1.7;
+    min-height: 65px;
+    margin-bottom: 20px;
+}
+
+/* COURSE FOOTER */
+
+.course-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 15px;
+    border-top: 1px solid #edf0f5;
+}
+
+.course-card-footer span {
+    color: #7b849b;
+    font-size: 11px;
+}
+
+.view-course-btn {
+    border: none;
+    background: #3446a5;
+    color: #ffffff;
+    padding: 10px 15px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.view-course-btn:hover {
+    background: #263783;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .course-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 550px) {
+    .course-card-body {
+        padding: 18px;
+    }
+
+    .course-card-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

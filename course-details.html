@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LearnHub | Course Details</title>
+
+    <link rel="stylesheet" href="main-layout.css">
+    <link rel="stylesheet" href="course-details.css">
+</head>
+
+<body>
+
+    <!-- COMMON NAVBAR AND SIDEBAR -->
+    <div id="navbarRoot"></div>
+
+    <!-- COURSE DETAILS CONTENT -->
+    <main class="course-details-content">
+
+        <section class="course-details-header">
+
+            <a href="courses.html" class="back-to-courses">
+                ← Back to Courses
+            </a>
+
+            <p class="course-details-label">LEARNHUB COURSE</p>
+
+            <h1 id="courseTitle">Course Title</h1>
+
+            <p id="courseDescription">
+                Course description will appear here.
+            </p>
+
+        </section>
+
+        <!-- PROGRAMMING LANGUAGES SECTION -->
+
+<section class="course-learning-section" id="programmingSection">
+
+    <div class="section-heading">
+        <h2>What You'll Learn</h2>
+        <p>Choose a programming language to start learning.</p>
+    </div>
+
+    <div class="language-grid">
+
+        <div class="language-card">
+            <h3>C Programming</h3>
+            <p>Learn programming fundamentals using C.</p>
+            <button class="language-btn" data-language="c">
+    Explore Lectures
+</button>
+        </div>
+
+        <div class="language-card">
+            <h3>C++ Programming</h3>
+            <p>Learn object-oriented programming using C++.</p>
+            <button class="language-btn" data-language="cpp">
+    Explore Lectures
+</button>
+        </div>
+
+        <div class="language-card">
+            <h3>Java Programming</h3>
+            <p>Understand Java concepts and applications.</p>
+            <button class="language-btn" data-language="java">
+    Explore Lectures
+</button>
+        </div>
+
+        <div class="language-card">
+            <h3>Python Programming</h3>
+            <p>Learn Python from basics to advanced concepts.</p>
+            <button class="language-btn" data-language="python">
+    Explore Lectures
+</button>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- WEB DEVELOPMENT SECTION -->
+
+<section class="course-learning-section" id="webDevelopmentSection" hidden>
+
+    <div class="section-heading">
+        <h2>Web Development</h2>
+        <p>Choose a technology to start learning.</p>
+    </div>
+
+    <div class="language-grid">
+
+        <div class="language-card">
+            <h3>HTML</h3>
+            <p>Learn website structure, tags, forms and semantic HTML.</p>
+            <button class="language-btn" data-language="html">
+                Explore Lectures
+            </button>
+        </div>
+
+        <div class="language-card">
+            <h3>CSS</h3>
+            <p>Learn styling, layouts, Flexbox, Grid and responsive design.</p>
+            <button class="language-btn" data-language="css">
+                Explore Lectures
+            </button>
+        </div>
+
+        <div class="language-card">
+            <h3>JavaScript</h3>
+            <p>Learn programming, DOM, events and interactive websites.</p>
+            <button class="language-btn" data-language="javascript">
+                Explore Lectures
+            </button>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- COMPUTER SCIENCE FUNDAMENTALS -->
+<section class="course-learning-section" id="fundamentalsSection" hidden>
+
+    <div class="section-heading">
+        <h2>Computer Science Fundamentals</h2>
+        <p>Explore all 8 semesters of B.Tech Computer Science.</p>
+    </div>
+
+    <div class="language-grid">
+
+        <div class="language-card">
+            <h3>1st Year</h3>
+            <p>Semester 1 & 2</p>
+            <button class="semester-btn" data-semester="1">Semester 1</button>
+            <button class="semester-btn" data-semester="2">Semester 2</button>
+        </div>
+
+        <div class="language-card">
+            <h3>2nd Year</h3>
+            <p>Semester 3 & 4</p>
+            <button class="semester-btn" data-semester="3">Semester 3</button>
+            <button class="semester-btn" data-semester="4">Semester 4</button>
+        </div>
+
+        <div class="language-card">
+            <h3>3rd Year</h3>
+            <p>Semester 5 & 6</p>
+            <button class="semester-btn" data-semester="5">Semester 5</button>
+            <button class="semester-btn" data-semester="6">Semester 6</button>
+        </div>
+
+        <div class="language-card">
+            <h3>4th Year</h3>
+            <p>Semester 7 & 8</p>
+            <button class="semester-btn" data-semester="7">Semester 7</button>
+            <button class="semester-btn" data-semester="8">Semester 8</button>
+        </div>
+
+    </div>
+</section>
+
+<!-- SEMESTER SUBJECTS -->
+<section id="semesterSubjectsSection" class="language-lectures-section" hidden>
+    <button id="backToSemesters" class="back-language-btn">
+        ← Back to Semesters
+    </button>
+
+    <h2 id="semesterTitle">Semester 1</h2>
+    <p>Select a subject to explore its chapters and YouTube lectures.</p>
+
+    <div id="subjectList" class="chapter-list"></div>
+</section>
+
+<!-- SUBJECT CHAPTERS -->
+<section id="subjectChaptersSection" class="language-lectures-section" hidden>
+    <button id="backToSubjects" class="back-language-btn">
+        ← Back to Subjects
+    </button>
+
+    <h2 id="subjectTitle">Subject Name</h2>
+
+    <button id="watchSubjectCourse" class="watch-lecture-btn">
+        Watch Complete Course
+    </button>
+
+    <div id="subjectChapterList" class="chapter-list"></div>
+</section>
+
+
+
+<!-- LANGUAGE LECTURES SECTION -->
+
+<section class="language-lectures-section" id="languageLecturesSection" hidden>
+
+    <button id="backToLanguages" class="back-language-btn">
+        ← Back to Languages
+    </button>
+
+    <h2 id="selectedLanguageTitle">Language Name</h2>
+
+    <p>Choose a chapter to watch its YouTube lectures.</p>
+    <button id="watchCompleteCourse" class="watch-lecture-btn">
+    <i class="fa-brands fa-youtube"></i>
+    Watch Complete Course
+</button>
+
+    <div id="chapterList" class="chapter-list"></div>
+
+</section>
+    </main>
+
+   
+    <script src="course-details.js"></script>
+<script src="fundamentals.js"></script>
+<script src="main-layout.js"></script>
+    
+
+</body>
+</html>

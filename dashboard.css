@@ -1,0 +1,609 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f7fc;
+    color: #20243a;
+}
+
+.dashboard-content {
+    width: 100%;
+    margin-left: 0;
+    padding: 100px 35px 35px;
+    transition: margin-left 0.3s ease, width 0.3s ease;
+}
+
+@media (max-width: 700px) {
+    .dashboard-content {
+        padding: 90px 16px 25px;
+    }
+}
+
+.welcome-section {
+    background: linear-gradient(120deg, #315cf5, #6688ff);
+    color: white;
+    padding: 35px;
+    border-radius: 18px;
+    margin-bottom: 30px;
+}
+
+.welcome-label {
+    font-size: 13px;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.welcome-section h1 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.dashboard-heading {
+    margin-bottom: 20px;
+}
+
+.dashboard-heading h2,
+.section-heading h2 {
+    margin-bottom: 8px;
+}
+
+.dashboard-heading p {
+    color: #7b8195;
+}
+
+.stats-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 35px;
+}
+
+.stat-card {
+    background: white;
+    padding: 22px;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(30, 50, 100, 0.05);
+}
+
+.stat-card h3 {
+    font-size: 15px;
+    color: #626b82;
+}
+
+.stat-number {
+    font-size: 28px;
+    font-weight: bold;
+    margin: 18px 0 8px;
+    color: #315cf5;
+}
+
+.stat-card span {
+    font-size: 12px;
+    color: #858b9d;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.section-heading a {
+    color: #315cf5;
+    text-decoration: none;
+}
+
+.empty-course-card {
+    background: white;
+    padding: 35px;
+    text-align: center;
+    border-radius: 14px;
+}
+
+.empty-course-card p {
+    color: #858b9d;
+    margin: 12px 0 20px;
+}
+
+.explore-btn {
+    display: inline-block;
+    background: #315cf5;
+    color: white;
+    text-decoration: none;
+    padding: 12px 22px;
+    border-radius: 8px;
+}
+
+@media (max-width: 1000px) {
+    .stats-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .dashboard-content {
+        margin-left: 0;
+        padding: 85px 16px 25px;
+    }
+
+    .stats-container {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-section {
+        padding: 25px;
+    }
+
+    .welcome-section h1 {
+        font-size: 22px;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        gap: 12px;
+    }
+}
+
+/* =====================================
+   DASHBOARD STATISTICS - IMPROVEMENT
+===================================== */
+
+.stats-container {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin: 25px 0 35px;
+}
+
+.stat-card {
+    background: #ffffff;
+    padding: 24px 20px;
+    border-radius: 14px;
+    border: 1px solid #e8ebf3;
+    box-shadow: 0 4px 14px rgba(30, 45, 90, 0.05);
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 22px rgba(30, 45, 90, 0.10);
+}
+
+.stat-card-icon {
+    font-size: 28px;
+    margin-bottom: 14px;
+}
+
+.stat-card h3 {
+    font-size: 16px;
+    color: #303952;
+    margin-bottom: 10px;
+}
+
+.stat-card .stat-number {
+    font-size: 28px;
+    font-weight: 700;
+    color: #3446a5;
+    margin-bottom: 7px;
+}
+
+.stat-card span {
+    font-size: 13px;
+    color: #7b849b;
+}
+
+/* TABLET */
+@media (max-width: 1000px) {
+    .stats-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* MOBILE */
+@media (max-width: 550px) {
+    .stats-container {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .stat-card {
+        padding: 20px;
+    }
+}
+
+/* =====================================
+   CONTINUE LEARNING SECTION
+===================================== */
+
+.courses-section {
+    margin-top: 35px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.section-heading h2 {
+    color: #20243a;
+    font-size: 22px;
+    margin-bottom: 6px;
+}
+
+.section-heading p {
+    color: #7b849b;
+    font-size: 14px;
+}
+
+.section-heading a {
+    color: #3446a5;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.empty-course-card {
+    background: #ffffff;
+    border: 1px solid #e8ebf3;
+    border-radius: 14px;
+    padding: 35px 25px;
+    text-align: center;
+    box-shadow: 0 4px 14px rgba(30, 45, 90, 0.04);
+}
+
+.empty-course-icon {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.empty-course-card h3 {
+    color: #303952;
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.empty-course-card p {
+    color: #7b849b;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.explore-btn {
+    display: inline-block;
+    background: #3446a5;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 11px 22px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: background 0.2s ease;
+}
+
+.explore-btn:hover {
+    background: #263783;
+}
+
+@media (max-width: 550px) {
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .empty-course-card {
+        padding: 28px 16px;
+    }
+}
+
+
+/* =====================================
+   DAILY LEARNING STREAK
+===================================== */
+
+.daily-streak-section {
+    margin: 40px 0;
+}
+
+.streak-heading {
+    margin-bottom: 22px;
+}
+
+.streak-heading h2 {
+    font-size: 24px;
+    color: #20243a;
+    margin-bottom: 8px;
+}
+
+.streak-heading p,
+.streak-description {
+    color: #7b849b;
+    font-size: 14px;
+}
+
+/* STREAK STATISTICS */
+
+.streak-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+.streak-stat-card {
+    background: #ffffff;
+    padding: 24px;
+    border: 1px solid #e8ebf3;
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(30, 45, 90, 0.05);
+}
+
+.streak-stat-card > span {
+    font-size: 28px;
+}
+
+.streak-stat-card h3 {
+    font-size: 15px;
+    color: #626b82;
+    margin: 12px 0;
+}
+
+.streak-stat-card p {
+    color: #7b849b;
+    font-size: 14px;
+}
+
+.streak-stat-card strong {
+    color: #315cf5;
+    font-size: 28px;
+}
+
+/* COMMON STREAK PANELS */
+
+.streak-panel {
+    background: #ffffff;
+    border: 1px solid #e8ebf3;
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 14px rgba(30, 45, 90, 0.04);
+}
+
+.streak-panel h3 {
+    color: #303952;
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+/* WEEKLY TRACKER */
+
+.weekly-tracker {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.streak-day {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 5px;
+    background: #f5f7fc;
+    border-radius: 10px;
+    color: #626b82;
+    font-size: 13px;
+}
+
+.streak-day span:nth-child(2) {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.streak-day.completed {
+    background: #e7f8ef;
+    color: #16834b;
+}
+
+.streak-day.today {
+    border: 2px solid #315cf5;
+}
+
+/* MONTHLY CALENDAR */
+
+.calendar-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.calendar-navigation {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.calendar-navigation span {
+    font-size: 14px;
+    font-weight: 600;
+    color: #303952;
+    min-width: 110px;
+    text-align: center;
+}
+
+.calendar-navigation button {
+    border: none;
+    background: #eef1ff;
+    color: #315cf5;
+    width: 32px;
+    height: 32px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.monthly-calendar {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 9px;
+    text-align: center;
+}
+
+.calendar-day-name {
+    font-size: 12px;
+    font-weight: 700;
+    color: #7b849b;
+    padding: 8px 0;
+}
+
+.calendar-date,
+.calendar-empty {
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+}
+
+.calendar-date {
+    background: #f5f7fc;
+    color: #303952;
+    font-size: 13px;
+}
+
+.calendar-date.completed {
+    background: #dff5e8;
+    color: #16834b;
+    font-weight: 700;
+}
+
+.calendar-date.today {
+    border: 2px solid #315cf5;
+    font-weight: 700;
+}
+
+.calendar-legend {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 20px;
+    color: #7b849b;
+    font-size: 12px;
+}
+
+.legend-completed,
+.legend-today {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    display: inline-block;
+}
+
+.legend-completed {
+    background: #dff5e8;
+}
+
+.legend-today {
+    border: 2px solid #315cf5;
+    margin-left: 12px;
+}
+
+/* COMPLETE LEARNING */
+
+.complete-learning-panel {
+    background: linear-gradient(120deg, #315cf5, #6688ff);
+    color: #ffffff;
+    text-align: center;
+    padding: 30px 20px;
+    border-radius: 14px;
+}
+
+.complete-learning-panel h3 {
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.complete-learning-panel p {
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.complete-learning-panel button {
+    background: #ffffff;
+    color: #315cf5;
+    border: none;
+    padding: 13px 22px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.complete-learning-panel button:hover {
+    background: #edf0ff;
+}
+
+.complete-learning-panel button:disabled {
+    opacity: 0.75;
+    cursor: not-allowed;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 800px) {
+    .streak-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .streak-stats .streak-stat-card:last-child {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 550px) {
+    .streak-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .streak-stats .streak-stat-card:last-child {
+        grid-column: auto;
+    }
+
+    .streak-panel {
+        padding: 16px;
+    }
+
+    .weekly-tracker {
+        gap: 5px;
+    }
+
+    .streak-day {
+        padding: 12px 2px;
+        font-size: 11px;
+    }
+
+    .calendar-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .monthly-calendar {
+        gap: 5px;
+    }
+
+    .calendar-date,
+    .calendar-empty {
+        min-height: 35px;
+    }
+}
+

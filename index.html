@@ -1,0 +1,320 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LearnHub | Learn Today. Lead Tomorrow.</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="auth-page">
+
+        <!-- THEME BUTTON -->
+        <button type="button" id="themeToggle" class="theme-toggle"
+                aria-label="Toggle theme">
+            🌙
+        </button>
+
+
+        <!-- HEADER -->
+        <header class="brand-header">
+
+            <h1>LearnHub</h1>
+
+            <h2>Learn Today. Lead Tomorrow.</h2>
+
+            <p>Your journey starts here.</p>
+
+        </header>
+
+
+        <!-- STUDENT ILLUSTRATION -->
+        <section class="student-section">
+
+            <div class="student-illustration">
+
+                <svg viewBox="0 0 240 180"
+                     xmlns="http://www.w3.org/2000/svg"
+                     role="img"
+                     aria-label="Student studying with a laptop">
+
+                    <circle cx="120" cy="88" r="78"
+                            fill="#dcd8ff"/>
+
+                    <rect x="65" y="112" width="110" height="48"
+                          rx="9" fill="#5145a5"/>
+
+                    <path d="M91 105 C91 69 105 48 124 48
+                             C145 48 157 72 157 105"
+                          fill="#f2b58f"/>
+
+                    <circle cx="124" cy="76" r="28"
+                            fill="#f4c29f"/>
+
+                    <path d="M96 72 C93 42 111 31 131 38
+                             C151 43 157 57 151 75
+                             C142 62 123 62 112 70
+                             L105 82 Z"
+                          fill="#33304f"/>
+
+                    <circle cx="114" cy="77" r="2.5"
+                            fill="#33304f"/>
+
+                    <circle cx="135" cy="77" r="2.5"
+                            fill="#33304f"/>
+
+                    <path d="M117 90 Q124 96 132 90"
+                          stroke="#a35e52"
+                          stroke-width="2"
+                          fill="none"
+                          stroke-linecap="round"/>
+
+                    <path d="M92 111 Q124 98 157 111
+                             L174 153 L74 153 Z"
+                          fill="#7568d9"/>
+
+                    <rect x="42" y="119" width="156" height="12"
+                          rx="4" fill="#33304f"/>
+
+                    <path d="M53 131 L187 131 L174 164
+                             L66 164 Z"
+                          fill="#b7b2ed"/>
+
+                    <rect x="103" y="139" width="34" height="3"
+                          rx="2" fill="#7770bd"/>
+
+                    <path d="M35 47 L42 35 L49 47 L61 54
+                             L49 61 L42 73 L35 61 L23 54 Z"
+                          fill="#ffb84d"/>
+
+                    <circle cx="192" cy="55" r="7"
+                            fill="#ff9eae"/>
+
+                    <circle cx="51" cy="91" r="5"
+                            fill="#ff9eae"/>
+
+                </svg>
+
+            </div>
+
+        </section>
+
+
+        <!-- AUTHENTICATION CARD -->
+        <section class="auth-card">
+
+            <!-- LOGIN FORM -->
+            <form id="loginForm" autocomplete="off">
+
+                <h2>Welcome Back!</h2>
+
+                <p class="form-subtitle">
+                    Login to continue your learning journey.
+                </p>
+
+                <div class="input-group">
+
+                    <label for="loginEmail">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="loginEmail"
+                        placeholder="Enter your email"
+                        autocomplete="email"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label for="loginPassword">
+                        Password
+                    </label>
+
+                    <input
+    type="password"
+    id="loginPassword"
+    autocomplete="new-password"
+>
+
+                </div>
+
+
+                <div class="form-options">
+
+                    <label class="remember-option">
+                        <input type="checkbox" id="rememberMe">
+                        Remember me
+                    </label>
+
+                    <a href="#" id="forgotPassword">
+                        Forgot Password?
+                    </a>
+
+                </div>
+
+                <!-- SOCIAL LOGIN -->
+            <div class="social-login">
+
+                <div class="divider-text">
+                    <span></span>
+                    <p>Or continue with</p>
+                    <span></span>
+                </div>
+
+
+                <div class="social-buttons">
+
+                    <button type="button" class="social-btn"
+                            data-provider="Google">
+                        <span>G</span>
+                        Google
+                    </button>
+
+                    <button type="button" class="social-btn"
+                            data-provider="GitHub">
+                        <span>⌘</span>
+                        GitHub
+                    </button>
+
+                    <button type="button" class="social-btn"
+                            data-provider="Microsoft">
+                        <span>▦</span>
+                        Microsoft
+                    </button>
+
+                </div>
+
+            </div>
+
+
+                
+
+            </form>
+
+
+            <!-- SIGNUP FORM -->
+            <form id="signupForm" class="auth-form" hidden>
+
+                <h2>Create Account</h2>
+
+                <p class="form-subtitle">
+                    Start your learning journey with LearnHub.
+                </p>
+
+
+                <div class="input-group">
+
+                    <label for="signupName">
+                        Full Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="signupName"
+                        placeholder="Enter your full name"
+                        autocomplete="name"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label for="signupEmail">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="signupEmail"
+                        placeholder="Enter your email"
+                        autocomplete="email"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label for="signupPassword">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="signupPassword"
+                        placeholder="Create a password"
+                        autocomplete="new-password"
+                        minlength="8"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label for="confirmPassword">
+                        Confirm Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        placeholder="Confirm your password"
+                        autocomplete="new-password"
+                        minlength="8"
+                        required
+                    >
+
+                </div>
+
+            </form>
+
+
+            
+
+
+            <!-- MESSAGE -->
+            <p id="authMessage" class="auth-message"
+               role="status" aria-live="polite"></p>
+
+        </section>
+
+
+        <!-- BOTTOM CORNER BUTTONS -->
+        <div class="corner-buttons">
+
+            <button type="button" id="signupBtn"
+                    class="corner-btn left-btn">
+                Sign Up
+            </button>
+
+            <button type="button" id="loginBtn"
+                    class="corner-btn right-btn">
+                Log In
+            </button>
+
+        </div>
+
+    </main>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

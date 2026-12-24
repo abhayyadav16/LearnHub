@@ -1,0 +1,485 @@
+
+/* =====================================
+   LEARNHUB - LOGIN & SIGNUP PAGE
+===================================== */
+
+
+/* 1. ROOT VARIABLES */
+
+:root {
+    --primary: #6255c5;
+    --primary-dark: #4d40a8;
+    --background: #f4f3ff;
+    --card: #ffffff;
+    --text: #272443;
+    --muted: #77748f;
+    --input: #f6f5fc;
+    --border: #e5e2f4;
+    --shadow: rgba(57, 45, 120, 0.12);
+}
+
+
+/* 2. DARK THEME */
+
+body.dark-theme {
+    --background: #171629;
+    --card: #24223b;
+    --text: #f4f2ff;
+    --muted: #b5b1ce;
+    --input: #302d49;
+    --border: #403c5b;
+    --shadow: rgba(0, 0, 0, 0.3);
+}
+
+
+/* 3. BASIC RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+    transition: background 0.3s, color 0.3s;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+
+/* 4. MAIN PAGE */
+
+.auth-page {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 35px 20px 100px;
+    background:
+        radial-gradient(
+            circle at 10% 10%,
+            rgba(160, 145, 255, 0.22),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 90% 85%,
+            rgba(255, 164, 198, 0.2),
+            transparent 30%
+        ),
+        var(--background);
+}
+
+
+/* 5. THEME BUTTON */
+
+.theme-toggle {
+    position: absolute;
+    top: 22px;
+    right: 25px;
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: var(--card);
+    color: var(--text);
+    cursor: pointer;
+    font-size: 19px;
+    transition: 0.3s;
+}
+
+.theme-toggle:hover {
+    transform: rotate(15deg);
+}
+
+
+/* 6. HEADER */
+
+.brand-header {
+    text-align: center;
+    margin-bottom: 5px;
+}
+
+.brand-header h1 {
+    font-size: 38px;
+    color: var(--primary);
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 8px;
+}
+
+.brand-header h2 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.brand-header p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+
+/* 7. STUDENT ILLUSTRATION */
+
+.student-section {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin: 5px 0 -5px;
+}
+
+.student-illustration {
+    width: 175px;
+    height: 135px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.student-illustration svg {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+
+/* 8. AUTH CARD */
+
+.auth-card {
+    width: 100%;
+    max-width: 430px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 28px 30px;
+    box-shadow: 0 12px 40px var(--shadow);
+    transition: background 0.3s;
+}
+
+
+/* 9. FORM HEADING */
+
+.auth-form h2 {
+    text-align: center;
+    font-size: 24px;
+    margin-bottom: 8px;
+    color: var(--text);
+}
+
+.form-subtitle {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 23px;
+    line-height: 1.5;
+}
+
+
+/* 10. INPUT FIELDS */
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.input-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.input-group input {
+    width: 100%;
+    height: 46px;
+    padding: 0 14px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    outline: none;
+    background: var(--input);
+    color: var(--text);
+    font-size: 13px;
+    transition: 0.2s;
+}
+
+.input-group input::placeholder {
+    color: var(--muted);
+}
+
+.input-group input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(98, 85, 197, 0.12);
+}
+
+
+/* 11. FORM OPTIONS */
+
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin: 5px 0 20px;
+}
+
+.remember-option {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--muted);
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.remember-option input {
+    accent-color: var(--primary);
+}
+
+.forgot-password {
+    color: var(--primary);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.forgot-password:hover {
+    text-decoration: underline;
+}
+
+
+/* 12. SUBMIT BUTTON */
+
+.submit-btn {
+    width: 100%;
+    height: 46px;
+    background: linear-gradient(
+        135deg,
+        #7467db,
+        #5144ad
+    );
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(81, 68, 173, 0.25);
+}
+
+.submit-btn:active {
+    transform: translateY(0);
+}
+
+
+/* 13. SOCIAL LOGIN */
+
+.social-login {
+    margin-top: 22px;
+}
+
+.divider-text {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 17px;
+}
+
+.divider-text span {
+    height: 1px;
+    flex: 1;
+    background: var(--border);
+}
+
+.divider-text p {
+    color: var(--muted);
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.social-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 9px;
+}
+
+.social-btn {
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: var(--input);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.social-btn span {
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.social-btn:hover {
+    border-color: var(--primary);
+    background: rgba(98, 85, 197, 0.08);
+}
+
+
+/* 14. AUTH MESSAGE */
+
+.auth-message {
+    min-height: 18px;
+    margin-top: 15px;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--primary);
+}
+
+.auth-message.error {
+    color: #dc4545;
+}
+
+.auth-message.success {
+    color: #15965b;
+}
+
+
+/* 15. BOTTOM CORNER BUTTONS */
+
+.corner-buttons {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.corner-btn {
+    width: 145px;
+    height: 62px;
+    border: none;
+    background: var(--primary);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    pointer-events: auto;
+    transition: 0.25s;
+}
+
+.left-btn {
+    border-radius: 0 55px 0 0;
+    padding: 0 20px 0 10px;
+}
+
+.right-btn {
+    border-radius: 55px 0 0 0;
+    padding: 0 10px 0 20px;
+}
+
+.corner-btn:hover {
+    background: var(--primary-dark);
+    height: 70px;
+}
+
+.corner-btn.active {
+    background: var(--primary-dark);
+}
+
+
+/* 16. RESPONSIVE DESIGN */
+
+@media (max-width: 600px) {
+
+    .auth-page {
+        padding: 28px 15px 85px;
+    }
+
+    .brand-header h1 {
+        font-size: 32px;
+    }
+
+    .brand-header h2 {
+        font-size: 15px;
+    }
+
+    .student-illustration {
+        width: 150px;
+        height: 115px;
+    }
+
+    .auth-card {
+        max-width: 100%;
+        padding: 24px 20px;
+    }
+
+    .auth-form h2 {
+        font-size: 21px;
+    }
+
+    .social-buttons {
+        gap: 6px;
+    }
+
+    .social-btn {
+        font-size: 10px;
+    }
+
+    .corner-btn {
+        width: 120px;
+        height: 55px;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .auth-card {
+        padding: 22px 15px;
+    }
+
+    .social-buttons {
+        grid-template-columns: 1fr;
+    }
+
+    .social-btn {
+        min-height: 38px;
+    }
+
+    .form-options {
+        flex-wrap: wrap;
+    }
+
+    .theme-toggle {
+        top: 12px;
+        right: 12px;
+    }
+}

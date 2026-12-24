@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnHub | Explore Courses</title>
+
+    <link rel="stylesheet" href="main-layout.css">
+    <link rel="stylesheet" href="courses.css">
+</head>
+
+<body>
+
+    <!-- COMMON NAVBAR AND SIDEBAR -->
+    <div id="navbarRoot"></div>
+
+    <!-- COURSES CONTENT -->
+    <main class="courses-content">
+
+        <section class="courses-header">
+            <p class="page-label">LEARNHUB LEARNING LIBRARY</p>
+            <h1>Explore Courses 📚</h1>
+            <p>Discover courses, build skills and grow your knowledge.</p>
+        </section>
+
+
+<!-- COURSE SEARCH -->
+<section class="course-search-section">
+
+    <div class="course-search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+
+        <input
+            type="text"
+            id="courseSearch"
+            placeholder="Search courses, subjects..."
+        >
+    </div>
+
+</section>
+
+<!-- COURSE CATEGORIES -->
+<section class="course-categories-section">
+
+    <div class="courses-section-heading">
+        <h2>Course Categories</h2>
+        <p>Choose a category to explore learning resources.</p>
+    </div>
+
+    <div class="category-buttons">
+
+        <button class="category-btn active" data-category="all">
+            All Courses
+        </button>
+
+        <button class="category-btn" data-category="programming">
+            Programming
+        </button>
+
+        <button class="category-btn" data-category="web">
+            Web Development
+        </button>
+
+        <button class="category-btn" data-category="core">
+            Core CSE
+        </button>
+
+        <button class="category-btn" data-category="placement">
+            Placement
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- AVAILABLE COURSES -->
+<section class="available-courses-section">
+
+    <div class="courses-section-heading">
+        <h2>Available Courses</h2>
+        <p>Explore different learning paths and improve your skills.</p>
+    </div>
+
+    <div class="course-grid">
+
+        <!-- PROGRAMMING -->
+        <div class="course-card" data-category="programming">
+
+            <div class="course-card-icon programming-icon">
+                <i class="fa-solid fa-code"></i>
+            </div>
+
+            <div class="course-card-body">
+                <span class="course-tag">Programming</span>
+
+                <h3>Programming Languages</h3>
+
+                <p>
+                    Learn programming fundamentals and develop
+                    problem-solving skills.
+                </p>
+
+                <div class="course-card-footer">
+                    <span>Beginner Friendly</span>
+                    <button class="view-course-btn" data-course="programming">
+    View Course
+</button>
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- WEB DEVELOPMENT -->
+        <div class="course-card" data-category="web">
+
+            <div class="course-card-icon web-icon">
+                <i class="fa-solid fa-globe"></i>
+            </div>
+
+            <div class="course-card-body">
+                <span class="course-tag">Web Development</span>
+
+                <h3>Web Development</h3>
+
+                <p>
+                    Learn HTML, CSS and JavaScript to build
+                    modern websites.
+                </p>
+
+                <div class="course-card-footer">
+                    <span>Beginner Friendly</span>
+                    <button class="view-course-btn" data-course="web">
+    View Course
+</button>
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- CORE CSE -->
+        <div class="course-card" data-category="core">
+
+            <div class="course-card-icon core-icon">
+                <i class="fa-solid fa-microchip"></i>
+            </div>
+
+            <div class="course-card-body">
+                <span class="course-tag">Core CSE</span>
+
+                <h3>Computer Science Fundamentals</h3>
+
+                <p>
+                    Study Data Structures, DBMS, Operating Systems
+                    and other core subjects.
+                </p>
+
+                <div class="course-card-footer">
+                    <span>Academic Learning</span>
+                    <button class="view-course-btn" data-course="core">
+    View Course
+</button>
+            </div>
+
+        </div>
+
+
+        <!-- PLACEMENT -->
+        <div class="course-card" data-category="placement">
+
+            <div class="course-card-icon placement-icon">
+                <i class="fa-solid fa-briefcase"></i>
+            </div>
+
+            <div class="course-card-body">
+                <span class="course-tag">Placement</span>
+
+                <h3>Campus Recruitment Training</h3>
+
+                <p>
+                    Improve aptitude, reasoning, communication
+                    and interview preparation.
+                </p>
+
+                <div class="course-card-footer">
+                    <span>Career Preparation</span>
+                    <button class="view-course-btn" data-course="placement">
+    View Course
+</button>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+    </main>
+
+    <script src="courses.js"></script>
+    <script src="main-layout.js"></script>
+
+</body>
+</html>
