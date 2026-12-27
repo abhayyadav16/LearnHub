@@ -3,9 +3,7 @@
 // LEARNHUB - LOGIN & SIGNUP
 // =====================================
 
-
 // 1. GET HTML ELEMENTS
-
 const loginForm = document.getElementById("loginForm");
 const signupForm = document.getElementById("signupForm");
 
@@ -15,25 +13,53 @@ const loginBtn = document.getElementById("loginBtn");
 const themeToggle = document.getElementById("themeToggle");
 const authMessage = document.getElementById("authMessage");
 
+const signupName = document.getElementById("signupName");
+const signupEmail = document.getElementById("signupEmail");
 const signupPassword = document.getElementById("signupPassword");
 const confirmPassword = document.getElementById("confirmPassword");
 
 const loginEmail = document.getElementById("loginEmail");
 const loginPassword = document.getElementById("loginPassword");
 const rememberMe = document.getElementById("rememberMe");
-
+const forgotPassword = document.getElementById("forgotPassword");
 
 // 2. TEMPORARY DEMO ACCOUNT
-
-// Account remains available only while this page stays open.
+// Account exists only while this page remains open.
 // Real authentication requires a backend.
-
 let demoAccount = null;
 
+// 3. SAFE STORAGE HELPERS
+function readLocalStorage(key, fallback = null) {
+    try {
+        const value = localStorage.getItem(key);
+        return value === null ? fallback : value;
+    } catch (error) {
+        console.warn("Local storage read failed:", error);
+        return fallback;
+    }
+}
 
-// 3. SHOW MESSAGE
+function writeLocalStorage(key, value) {
+    try {
+        localStorage.setItem(key, value);
+        return true;
+    } catch (error) {
+        console.warn("Local storage write failed:", error);
+        return false;
+    }
+}
 
+function removeLocalStorage(key) {
+    try {
+        localStorage.removeItem(key);
+    } catch (error) {
+        console.warn("Local storage remove failed:", error);
+    }
+}
+
+// 4. SHOW AND CLEAR MESSAGES
 function showMessage(message, type = "") {
+    if (!authMessage) return;
 
     authMessage.textContent = message;
     authMessage.className = "auth-message";
@@ -43,389 +69,408 @@ function showMessage(message, type = "") {
     }
 }
 
-
-// 4. CLEAR MESSAGE
-
 function clearMessage() {
     showMessage("");
 }
 
-
-// 5. SWITCH TO SIGNUP FORM
-
+// 5. FORM SWITCHING
 function showSignupForm() {
+    if (!loginForm || !signupForm) return;
 
     loginForm.hidden = true;
     signupForm.hidden = false;
 
-    signupBtn.classList.add("active");
-    loginBtn.classList.remove("active");
+    signupBtn?.classList.add("active");
+    loginBtn?.classList.remove("active");
 
     clearMessage();
 }
 
-
-// 6. SWITCH TO LOGIN FORM
-
 function showLoginForm() {
+    if (!loginForm || !signupForm) return;
 
     signupForm.hidden = true;
     loginForm.hidden = false;
 
-    loginBtn.classList.add("active");
-    signupBtn.classList.remove("active");
+    loginBtn?.classList.add("active");
+    signupBtn?.classList.remove("active");
 
     clearMessage();
 }
 
+function submitForm(form) {
+    if (!form) return;
 
-// 7. SIGNUP BUTTON
-
-signupBtn.addEventListener("click", function () {
-
-    if (!signupForm.hidden) {
-
-        signupForm.requestSubmit();
+    if (typeof form.requestSubmit === "function") {
+        form.requestSubmit();
         return;
-
     }
 
-    showSignupForm();
+    const submitButton = form.querySelector('[type="submit"]');
 
-});
-
-
-// 8. LOGIN BUTTON
-
-loginBtn.addEventListener("click", function () {
-
-    if (!loginForm.hidden) {
-
-        loginForm.requestSubmit();
-        return;
-
-    }
-
-    showLoginForm();
-
-});
-
-
-// 9. SIGNUP FORM VALIDATION
-
-signupForm.addEventListener("submit", function (event) {
-
-    event.preventDefault();
-
-    const name = document.getElementById("signupName").value.trim();
-    const email = document.getElementById("signupEmail").value.trim();
-    const password = signupPassword.value;
-    const confirm = confirmPassword.value;
-
-
-    if (!name || !email || !password || !confirm) {
-
-        showMessage("Please fill in all fields.", "error");
-        return;
-
-    }
-
-
-    if (password.length < 8) {
-
+    if (submitButton) {
+        submitButton.click();
+    } else {
         showMessage(
-            "Password must contain at least 8 characters.",
+            "Unable to submit this form in your browser.",
             "error"
         );
-
-        return;
-
     }
+}
 
+// 6. LOGIN / SIGNUP BUTTONS
+if (signupBtn) {
+    signupBtn.addEventListener("click", function () {
+        if (signupForm && !signupForm.hidden) {
+            submitForm(signupForm);
+        } else {
+            showSignupForm();
+        }
+    });
+}
 
-    if (password !== confirm) {
+if (loginBtn) {
+    loginBtn.addEventListener("click", function () {
+        if (loginForm && !loginForm.hidden) {
+            submitForm(loginForm);
+        } else {
+            showLoginForm();
+        }
+    });
+}
 
-        showMessage(
-            "Password and Confirm Password do not match.",
-            "error"
-        );
+// 7. PASSWORD CONFIRMATION
+function validatePasswordConfirmation() {
+    if (!signupPassword || !confirmPassword) return true;
 
-        return;
+    const mismatch =
+        Boolean(confirmPassword.value) &&
+        signupPassword.value !== confirmPassword.value;
 
-    }
-
-
-    // PREVENT DUPLICATE ACCOUNT
-
-    if (demoAccount && demoAccount.email === email) {
-
-        showMessage(
-            "An account with this email already exists.",
-            "error"
-        );
-
-        return;
-
-    }
-
-
-    // CREATE TEMPORARY DEMO ACCOUNT
-
-   demoAccount = {
-    name: name,
-    email: email,
-    password: password
-};
-
-
-
-
-    showMessage(
-        "Account created for this demo! Please login.",
-        "success"
+    confirmPassword.setCustomValidity(
+        mismatch ? "Passwords do not match." : ""
     );
 
+    return !mismatch;
+}
 
-    signupForm.reset();
+if (confirmPassword) {
+    confirmPassword.addEventListener(
+        "input",
+        validatePasswordConfirmation
+    );
+}
 
+if (signupPassword) {
+    signupPassword.addEventListener(
+        "input",
+        validatePasswordConfirmation
+    );
+}
 
-    setTimeout(function () {
+// 8. SIGNUP FORM
+if (signupForm) {
+    signupForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        clearMessage();
 
-        showLoginForm();
+        if (
+            !signupName ||
+            !signupEmail ||
+            !signupPassword ||
+            !confirmPassword
+        ) {
+            showMessage(
+                "Signup form is missing a required field.",
+                "error"
+            );
+            return;
+        }
 
-        loginEmail.value = email;
+        const name = signupName.value.trim();
+        const email = signupEmail.value.trim().toLowerCase();
+        const password = signupPassword.value;
+        const confirmation = confirmPassword.value;
 
-    }, 1200);
+        if (!name || !email || !password || !confirmation) {
+            showMessage("Please fill in all fields.", "error");
+            return;
+        }
 
-});
+        if (signupEmail.validity && !signupEmail.validity.valid) {
+            showMessage(
+                "Please enter a valid email address.",
+                "error"
+            );
+            return;
+        }
 
+        if (password.length < 8) {
+            showMessage(
+                "Password must contain at least 8 characters.",
+                "error"
+            );
+            return;
+        }
 
-// 10. LOGIN FORM
+        if (password !== confirmation) {
+            validatePasswordConfirmation();
 
-loginForm.addEventListener("submit", function (event) {
+            showMessage(
+                "Password and Confirm Password do not match.",
+                "error"
+            );
+            return;
+        }
 
-    event.preventDefault();
+        if (demoAccount && demoAccount.email === email) {
+            showMessage(
+                "An account with this email already exists.",
+                "error"
+            );
+            return;
+        }
 
-    const email = loginEmail.value.trim();
-    const password = loginPassword.value;
-
-
-    if (!email || !password) {
+        // Temporary in-memory demo account.
+        demoAccount = {
+            name,
+            email,
+            password
+        };
 
         showMessage(
-            "Please enter your email and password.",
-            "error"
+            "Demo account created! Please login.",
+            "success"
         );
 
-        return;
+        signupForm.reset();
+        confirmPassword.setCustomValidity("");
 
-    }
+        window.setTimeout(function () {
+            showLoginForm();
 
+            if (loginEmail) {
+                loginEmail.value = email;
+            }
+        }, 1000);
+    });
+}
 
-    if (!demoAccount) {
+// 9. LOGIN FORM
+if (loginForm) {
+    loginForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        clearMessage();
 
-        showMessage(
-            "No demo account found. Please create an account first.",
-            "error"
+        if (!loginEmail || !loginPassword) {
+            showMessage(
+                "Login form is missing a required field.",
+                "error"
+            );
+            return;
+        }
+
+        const email = loginEmail.value.trim().toLowerCase();
+        const password = loginPassword.value;
+
+        if (!email || !password) {
+            showMessage(
+                "Please enter your email and password.",
+                "error"
+            );
+            return;
+        }
+
+        if (loginEmail.validity && !loginEmail.validity.valid) {
+            showMessage(
+                "Please enter a valid email address.",
+                "error"
+            );
+            return;
+        }
+
+        if (!demoAccount) {
+            showMessage(
+                "No demo account found. Please create an account first.",
+                "error"
+            );
+            return;
+        }
+
+        if (
+            email !== demoAccount.email ||
+            password !== demoAccount.password
+        ) {
+            showMessage(
+                "Invalid email or password.",
+                "error"
+            );
+            return;
+        }
+
+        // SAVE BASIC STUDENT PROFILE
+        let savedProfile = {};
+
+        const rawProfile = readLocalStorage(
+            "learnhubStudentProfile",
+            "{}"
         );
-
-        return;
-
-    }
-
-
-    if (
-        email === demoAccount.email &&
-        password === demoAccount.password
-    ) {
-
-        // CREATE LOGIN SESSION
 
         try {
+            const parsedProfile = JSON.parse(rawProfile);
 
+            if (
+                parsedProfile &&
+                typeof parsedProfile === "object" &&
+                !Array.isArray(parsedProfile)
+            ) {
+                savedProfile = parsedProfile;
+            }
+        } catch (error) {
+            console.warn(
+                "Invalid profile data. Creating a new profile.",
+                error
+            );
+        }
+
+        savedProfile.fullName = demoAccount.name;
+        savedProfile.email = demoAccount.email;
+
+        writeLocalStorage(
+            "learnhubStudentProfile",
+            JSON.stringify(savedProfile)
+        );
+
+        // REMEMBER EMAIL ONLY
+        if (rememberMe && rememberMe.checked) {
+            writeLocalStorage(
+                "learnhubRememberedEmail",
+                email
+            );
+        } else {
+            removeLocalStorage("learnhubRememberedEmail");
+        }
+
+        // CREATE LOGIN SESSION
+        try {
             sessionStorage.setItem(
                 "learnhubIsLoggedIn",
                 "true"
             );
-
-            // REMEMBER EMAIL ONLY
-
-if (rememberMe && rememberMe.checked) {
-
-    localStorage.setItem(
-        "learnhubRememberedEmail",
-        email
-    );
-
-} else {
-
-    localStorage.removeItem("learnhubRememberedEmail");
-
-}
-
-
-            // SAVE BASIC STUDENT PROFILE
-            // Preserve other existing profile fields.
-
-            const savedProfile = JSON.parse(
-                localStorage.getItem("learnhubStudentProfile") || "{}"
-            );
-
-            savedProfile.fullName = demoAccount.name;
-            savedProfile.email = demoAccount.email;
-
-            localStorage.setItem(
-                "learnhubStudentProfile",
-                JSON.stringify(savedProfile)
-            );
-
-
-            showMessage(
-                "Login successful! Redirecting to Dashboard...",
-                "success"
-            );
-
-
-            setTimeout(function () {
-
-                window.location.href = "dashboard.html";
-
-            }, 800);
-
         } catch (error) {
-
-            console.error("Login session error:", error);
+            console.error("Session storage error:", error);
 
             showMessage(
-                "Unable to create login session. Please try again.",
+                "Unable to create a login session. Please enable session storage and try again.",
                 "error"
             );
 
+            return;
         }
 
-    } else {
-
         showMessage(
-            "Invalid email or password.",
-            "error"
+            "Login successful! Redirecting to Dashboard...",
+            "success"
         );
 
-    }
+        window.setTimeout(function () {
+            window.location.href = "dashboard.html";
+        }, 800);
+    });
+}
 
-});
-
-
-// 11. PASSWORD CONFIRMATION CHECK
-
-confirmPassword.addEventListener("input", function () {
-
-    if (
-        confirmPassword.value &&
-        signupPassword.value !== confirmPassword.value
-    ) {
-
-        confirmPassword.setCustomValidity(
-            "Passwords do not match."
-        );
-
-    } else {
-
-        confirmPassword.setCustomValidity("");
-
-    }
-
-});
-
-
-signupPassword.addEventListener("input", function () {
-
-    confirmPassword.setCustomValidity("");
-
-});
-
-
-// 12. FORGOT PASSWORD
-
-document.getElementById("forgotPassword")
-    .addEventListener("click", function (event) {
-
+// 10. FORGOT PASSWORD
+if (forgotPassword) {
+    forgotPassword.addEventListener("click", function (event) {
         event.preventDefault();
 
         showMessage(
             "Password recovery will be available after backend integration.",
             "error"
         );
-
     });
+}
 
+// 11. THEME TOGGLE
+function applyTheme(isDark) {
+    document.body.classList.toggle("dark-theme", isDark);
 
-// 13. THEME TOGGLE
+    if (themeToggle) {
+        themeToggle.textContent = isDark ? "☀️" : "🌙";
+    }
+}
 
-themeToggle.addEventListener("click", function () {
+const savedTheme = readLocalStorage(
+    "learnhubAuthTheme",
+    "light"
+);
 
-    document.body.classList.toggle("dark-theme");
+applyTheme(savedTheme === "dark");
 
-    const darkMode = document.body.classList.contains("dark-theme");
+if (themeToggle) {
+    themeToggle.addEventListener("click", function () {
+        const isDark =
+            !document.body.classList.contains("dark-theme");
 
-    themeToggle.textContent = darkMode ? "☀️" : "🌙";
+        applyTheme(isDark);
 
-});
+        writeLocalStorage(
+            "learnhubAuthTheme",
+            isDark ? "dark" : "light"
+        );
+    });
+}
 
-
-// 14. SOCIAL LOGIN BUTTONS
-
+// 12. SOCIAL LOGIN PLACEHOLDERS
 const socialButtons = document.querySelectorAll(".social-btn");
 
 socialButtons.forEach(function (button) {
-
     button.addEventListener("click", function () {
-
-        const provider = button.dataset.provider;
+        const provider = button.dataset.provider || "Social";
 
         showMessage(
-            provider + " login will be connected later.",
+            provider + " login will be connected after backend integration.",
             "error"
         );
-
     });
-
 });
 
-// =====================================
-// 15. REMEMBER ME - SAVE EMAIL ONLY
-// =====================================
+// 13. REMEMBER ME - EMAIL ONLY
+const rememberedEmail = readLocalStorage(
+    "learnhubRememberedEmail",
+    ""
+);
 
-const savedEmail = localStorage.getItem("learnhubRememberedEmail");
-
-if (savedEmail && loginEmail) {
-
-    loginEmail.value = savedEmail;
+if (rememberedEmail && loginEmail) {
+    loginEmail.value = rememberedEmail;
 
     if (rememberMe) {
         rememberMe.checked = true;
     }
-
 }
 
 if (rememberMe) {
-
     rememberMe.addEventListener("change", function () {
-
         if (!rememberMe.checked) {
-
-            localStorage.removeItem("learnhubRememberedEmail");
-
+            removeLocalStorage("learnhubRememberedEmail");
+        } else if (loginEmail && loginEmail.value.trim()) {
+            writeLocalStorage(
+                "learnhubRememberedEmail",
+                loginEmail.value.trim().toLowerCase()
+            );
         }
-
     });
-
 }
 
-// 15. INITIAL PAGE SETUP
+// 14. INITIAL PAGE SETUP
+if (loginForm && signupForm) {
+    loginForm.hidden = false;
+    signupForm.hidden = true;
+}
 
-loginBtn.classList.add("active");
+loginBtn?.classList.add("active");
+signupBtn?.classList.remove("active");
 
-loginForm.hidden = false;
-signupForm.hidden = true;
-
-console.log("LearnHub Login & Signup Page Loaded Successfully!");
+console.log(
+    "LearnHub Login & Signup Page Loaded Successfully!"
+);

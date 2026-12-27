@@ -3,7 +3,11 @@
    LEARNHUB - COURSES PAGE JAVASCRIPT
 ===================================== */
 
-// SEARCH COURSES
+"use strict";
+
+// =====================================
+// 1. GET HTML ELEMENTS
+// =====================================
 
 const courseSearch = document.getElementById("courseSearch");
 
@@ -11,22 +15,26 @@ const courseCards = document.querySelectorAll(".course-card");
 
 const categoryButtons = document.querySelectorAll(".category-btn");
 
+const viewCourseButtons = document.querySelectorAll(".view-course-btn");
+
 let selectedCategory = "all";
 
 
-// FILTER COURSES FUNCTION
+// =====================================
+// 2. FILTER COURSES FUNCTION
+// =====================================
 
 function filterCourses() {
 
-    const searchValue = courseSearch.value
-        .trim()
-        .toLowerCase();
+    const searchValue = courseSearch
+        ? courseSearch.value.trim().toLowerCase()
+        : "";
 
     courseCards.forEach(function (card) {
 
         const courseName = card.textContent.toLowerCase();
 
-        const cardCategory = card.dataset.category;
+        const cardCategory = card.dataset.category || "";
 
         const matchesSearch = courseName.includes(searchValue);
 
@@ -34,22 +42,16 @@ function filterCourses() {
             selectedCategory === "all" ||
             cardCategory === selectedCategory;
 
-        if (matchesSearch && matchesCategory) {
-
-            card.style.display = "";
-
-        } else {
-
-            card.style.display = "none";
-
-        }
+        card.hidden = !(matchesSearch && matchesCategory);
 
     });
 
 }
 
 
-// SEARCH INPUT EVENT
+// =====================================
+// 3. SEARCH INPUT EVENT
+// =====================================
 
 if (courseSearch) {
 
@@ -58,22 +60,30 @@ if (courseSearch) {
 }
 
 
-// CATEGORY BUTTON EVENTS
+// =====================================
+// 4. CATEGORY BUTTON EVENTS
+// =====================================
 
 categoryButtons.forEach(function (button) {
 
     button.addEventListener("click", function () {
 
+        // Remove active class from all buttons
         categoryButtons.forEach(function (btn) {
 
             btn.classList.remove("active");
+            btn.setAttribute("aria-pressed", "false");
 
         });
 
+        // Activate selected button
         button.classList.add("active");
+        button.setAttribute("aria-pressed", "true");
 
-        selectedCategory = button.dataset.category;
+        // Update selected category
+        selectedCategory = button.dataset.category || "all";
 
+        // Apply filters
         filterCourses();
 
     });
@@ -81,13 +91,9 @@ categoryButtons.forEach(function (button) {
 });
 
 
-console.log("LearnHub Courses Filter Initialized!");
 // =====================================
-// VIEW COURSE BUTTONS
+// 5. VIEW COURSE BUTTONS
 // =====================================
-
-const viewCourseButtons =
-    document.querySelectorAll(".view-course-btn");
 
 viewCourseButtons.forEach(function (button) {
 
@@ -95,9 +101,41 @@ viewCourseButtons.forEach(function (button) {
 
         const courseKey = button.dataset.course;
 
+        // Check course key
+        if (!courseKey) {
+
+            console.error("Course key is missing!");
+
+            return;
+
+        }
+
+        // Open course details page
         window.location.href =
             `course-details.html?course=${encodeURIComponent(courseKey)}`;
 
     });
 
 });
+
+
+// =====================================
+// 6. INITIALIZE COURSES PAGE
+// =====================================
+
+// Set default active category
+const activeCategoryButton = document.querySelector(
+    '.category-btn[data-category="all"]'
+);
+
+if (activeCategoryButton) {
+
+    activeCategoryButton.classList.add("active");
+    activeCategoryButton.setAttribute("aria-pressed", "true");
+
+}
+
+// Apply initial filtering
+filterCourses();
+
+console.log("LearnHub Courses Page Initialized!");

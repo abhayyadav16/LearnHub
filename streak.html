@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnHub - Daily Learning Streak</title>
+    <link rel="stylesheet" href="streak.css">
+</head>
+
+<body>
+
+    <div id="navbarRoot"></div>
+
+    <main class="streak-content">
+
+        <section class="streak-heading">
+            <h1>Daily Learning Streak 🔥</h1>
+            <p>Build a consistent learning habit, one day at a time.</p>
+        </section>
+
+        <section class="streak-stats">
+
+            <article class="streak-stat-card">
+                <span class="stat-icon">🔥</span>
+                <p>Current Streak</p>
+                <h2 id="currentStreak">0</h2>
+                <small>Consecutive learning days</small>
+            </article>
+
+            <article class="streak-stat-card">
+                <span class="stat-icon">🏆</span>
+                <p>Best Streak</p>
+                <h2 id="bestStreak">0</h2>
+                <small>Your personal record</small>
+            </article>
+
+            <article class="streak-stat-card">
+                <span class="stat-icon">📅</span>
+                <p>Total Learning Days</p>
+                <h2 id="totalLearningDays">0</h2>
+                <small>Days you have completed</small>
+            </article>
+
+        </section>
+
+        <section class="streak-panel">
+
+            <div class="panel-heading">
+                <div>
+                    <h2>This Week</h2>
+                    <p>Track your daily learning activity.</p>
+                </div>
+            </div>
+
+            <div id="weeklyTracker" class="weekly-tracker"></div>
+
+            <button id="completeLearningBtn"
+                    class="complete-learning-btn"
+                    type="button">
+                <span>✓</span> Mark Today as Completed
+            </button>
+
+            <p class="completion-note" id="completionNote">
+                Complete your learning today to maintain your streak.
+            </p>
+
+        </section>
+
+        <section class="streak-panel calendar-panel">
+
+            <div class="calendar-header">
+                <h2>Learning Calendar</h2>
+
+                <div class="calendar-navigation">
+                    <button id="previousMonth"
+                            type="button"
+                            aria-label="Previous month">‹</button>
+
+                    <h3 id="calendarMonth">Month Year</h3>
+
+                    <button id="nextMonth"
+                            type="button"
+                            aria-label="Next month">›</button>
+                </div>
+            </div>
+
+            <div class="calendar-weekdays">
+                <span>Sun</span>
+                <span>Mon</span>
+                <span>Tue</span>
+                <span>Wed</span>
+                <span>Thu</span>
+                <span>Fri</span>
+                <span>Sat</span>
+            </div>
+
+            <div id="monthlyCalendar" class="monthly-calendar"></div>
+
+            <div class="calendar-legend">
+                <span><i class="legend-completed"></i> Completed</span>
+                <span><i class="legend-today"></i> Today</span>
+                <span><i class="legend-empty"></i> Not completed</span>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="streak.js"></script>
+    <script src="main-layout.js"></script>
+
+</body>
+</html>

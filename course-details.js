@@ -3,92 +3,74 @@
    LEARNHUB - COURSE DETAILS
 ===================================== */
 
+"use strict";
+
 // =====================================
 // 1. COURSE INFORMATION
 // =====================================
 
 const coursesData = {
-
     programming: {
         title: "Programming Languages",
-        description:
-            "Learn programming fundamentals, understand logic building and develop problem-solving skills using popular programming languages."
+        description: "Learn programming fundamentals, logic building and problem-solving using popular programming languages."
     },
 
     web: {
         title: "Web Development",
-        description:
-            "Learn HTML, CSS and JavaScript to design, develop and build modern responsive websites."
+        description: "Learn HTML, CSS and JavaScript to build modern responsive websites."
     },
 
     core: {
         title: "Computer Science Fundamentals",
-        description:
-            "Study important computer science subjects including Data Structures, DBMS, Operating Systems and Computer Networks."
+        description: "Explore B.Tech Computer Science subjects across all eight semesters."
     },
 
     placement: {
         title: "Campus Recruitment Training",
-        description:
-            "Prepare for campus placements with aptitude, logical reasoning, communication skills and interview preparation."
+        description: "Prepare for placements with aptitude, reasoning, communication and interview preparation."
     }
-
 };
 
-
 // =====================================
-// 2. GET SELECTED COURSE FROM URL
+// 2. GET SELECTED COURSE
 // =====================================
 
 const urlParams = new URLSearchParams(window.location.search);
-
 const selectedCourse = urlParams.get("course");
-
 
 // =====================================
 // 3. GET HTML ELEMENTS
 // =====================================
 
 const courseTitle = document.getElementById("courseTitle");
+const courseDescription = document.getElementById("courseDescription");
 
-const courseDescription =
-    document.getElementById("courseDescription");
-
+const programmingSection = document.getElementById("programmingSection");
+const webDevelopmentSection = document.getElementById("webDevelopmentSection");
+const fundamentalsSection = document.getElementById("fundamentalsSection");
+const languageLecturesSection = document.getElementById("languageLecturesSection");
 
 // =====================================
 // 4. DISPLAY COURSE INFORMATION
 // =====================================
 
 if (coursesData[selectedCourse]) {
-
     courseTitle.textContent = coursesData[selectedCourse].title;
-
-    courseDescription.textContent =
-        coursesData[selectedCourse].description;
-
+    courseDescription.textContent = coursesData[selectedCourse].description;
 } else {
-
     courseTitle.textContent = "Course Not Found";
-
     courseDescription.textContent =
         "Please return to Explore Courses and select a valid course.";
-
 }
-
 
 // =====================================
 // 5. LANGUAGE DATA
 // =====================================
 
 const languageData = {
-
-    // ---------- C PROGRAMMING ----------
-
     c: {
         title: "C Programming",
-
         playlistUrl: "https://www.youtube.com/playlist?list=PLu0W_9lII9aiXlHcLx-mDH1Qul38wD3aR",
-
         chapters: [
             "Introduction to C Programming",
             "Variables and Data Types",
@@ -105,13 +87,9 @@ const languageData = {
         ]
     },
 
-    // ---------- C++ PROGRAMMING ----------
-
     cpp: {
         title: "C++ Programming",
-
         playlistUrl: "https://www.youtube.com/playlist?list=PLu0W_9lII9agpFUAlPFe_VNSlXW5uE0YL",
-
         chapters: [
             "Introduction to C++",
             "Variables and Data Types",
@@ -131,13 +109,9 @@ const languageData = {
         ]
     },
 
-    // ---------- JAVA PROGRAMMING ----------
-
     java: {
         title: "Java Programming",
-
         playlistUrl: "https://www.youtube.com/playlist?list=PLu0W_9lII9agS67Uits0UnJyrYiXhDS6q",
-
         chapters: [
             "Introduction to Java",
             "Java Environment and Setup",
@@ -157,13 +131,9 @@ const languageData = {
         ]
     },
 
-    // ---------- PYTHON PROGRAMMING ----------
-
     python: {
         title: "Python Programming",
-
         playlistUrl: "https://www.youtube.com/watch?v=UrsmFxEIp5k",
-
         chapters: [
             "Introduction to Python",
             "Python Installation and Setup",
@@ -183,17 +153,9 @@ const languageData = {
         ]
     },
 
-    // =================================
-    // WEB DEVELOPMENT
-    // =================================
-
-    // ---------- HTML ----------
-
     html: {
         title: "HTML",
-
         playlistUrl: "https://www.youtube.com/watch?v=k2DSi1zGEc8",
-
         chapters: [
             "Introduction to HTML",
             "HTML Setup and First Web Page",
@@ -210,13 +172,9 @@ const languageData = {
         ]
     },
 
-    // ---------- CSS ----------
-
     css: {
         title: "CSS",
-
         playlistUrl: "https://youtu.be/Edsxf_NBFrw",
-
         chapters: [
             "Introduction to CSS",
             "CSS Selectors",
@@ -234,13 +192,9 @@ const languageData = {
         ]
     },
 
-    // ---------- JAVASCRIPT ----------
-
     javascript: {
         title: "JavaScript",
-
         playlistUrl: "https://www.youtube.com/watch?v=hKB-YGF14SY",
-
         chapters: [
             "Introduction to JavaScript",
             "Variables and Data Types",
@@ -258,31 +212,18 @@ const languageData = {
             "JavaScript Projects"
         ]
     }
-
 };
 
-
 // =====================================
-// 6. GET SECTION ELEMENTS
+// 6. GET LANGUAGE SECTION ELEMENTS
 // =====================================
 
-const languageButtons =
-    document.querySelectorAll(".language-btn");
-
-const languageSection =
-    document.getElementById("programmingSection");
-
-const webDevelopmentSection =
-    document.getElementById("webDevelopmentSection");
-
-const lectureSection =
-    document.getElementById("languageLecturesSection");
+const languageButtons = document.querySelectorAll(".language-btn");
 
 const selectedLanguageTitle =
     document.getElementById("selectedLanguageTitle");
 
-const chapterList =
-    document.getElementById("chapterList");
+const chapterList = document.getElementById("chapterList");
 
 const backToLanguages =
     document.getElementById("backToLanguages");
@@ -292,173 +233,298 @@ const watchCompleteCourse =
 
 let activeLanguageKey = "";
 
+// =====================================
+// 7. YOUTUBE SEARCH HELPER
+// =====================================
+
+function openYouTubeSearch(query) {
+    const url =
+        "https://www.youtube.com/results?search_query=" +
+        encodeURIComponent(query);
+
+    window.open(url, "_blank", "noopener,noreferrer");
+}
 
 // =====================================
-// 7. SHOW LANGUAGE CHAPTERS
+// 8. SHOW LANGUAGE CHAPTERS
 // =====================================
 
 function showLanguageChapters(languageKey) {
-
     const language = languageData[languageKey];
 
-    if (!language) {
+    if (!language || !chapterList || !selectedLanguageTitle) {
         return;
     }
 
     activeLanguageKey = languageKey;
 
     selectedLanguageTitle.textContent = language.title;
-
-    chapterList.innerHTML = "";
+    chapterList.replaceChildren();
 
     language.chapters.forEach(function (chapter, index) {
+        const card = document.createElement("div");
+        card.className = "chapter-card";
 
-        const chapterCard = document.createElement("div");
+        const info = document.createElement("div");
 
-        chapterCard.className = "chapter-card";
+        const heading = document.createElement("h3");
+        heading.textContent = "Chapter " + (index + 1) + ": " + chapter;
 
-        const chapterInfo = document.createElement("div");
+        const description = document.createElement("p");
+        description.textContent = "Explore lectures for this topic.";
 
-        const chapterHeading = document.createElement("h3");
+        const button = document.createElement("button");
+        button.className = "watch-lecture-btn";
+        button.type = "button";
+        button.textContent = "Watch on YouTube";
 
-        chapterHeading.textContent =
-            "Chapter " + (index + 1) + ": " + chapter;
-
-        const chapterDescription = document.createElement("p");
-
-        chapterDescription.textContent =
-            "Watch YouTube lectures for this topic.";
-
-        const watchButton = document.createElement("button");
-
-        watchButton.className = "watch-lecture-btn";
-
-        watchButton.textContent = "Watch on YouTube";
-
-        watchButton.addEventListener("click", function () {
-
-            const searchQuery =
-                language.title + " " + chapter + " tutorial";
-
-            const youtubeURL =
-                "https://www.youtube.com/results?search_query=" +
-                encodeURIComponent(searchQuery);
-
-            window.open(youtubeURL, "_blank");
-
+        button.addEventListener("click", function () {
+            openYouTubeSearch(
+                language.title + " " + chapter + " tutorial"
+            );
         });
 
-        chapterInfo.appendChild(chapterHeading);
-
-        chapterInfo.appendChild(chapterDescription);
-
-        chapterCard.appendChild(chapterInfo);
-
-        chapterCard.appendChild(watchButton);
-
-        chapterList.appendChild(chapterCard);
-
+        info.append(heading, description);
+        card.append(info, button);
+        chapterList.appendChild(card);
     });
 
-    // Hide both category sections
+    if (programmingSection) programmingSection.hidden = true;
+    if (webDevelopmentSection) webDevelopmentSection.hidden = true;
 
-    languageSection.hidden = true;
-
-    webDevelopmentSection.hidden = true;
-
-    // Show selected language chapters
-
-    lectureSection.hidden = false;
-
+    if (languageLecturesSection) {
+        languageLecturesSection.hidden = false;
+    }
 }
 
-
 // =====================================
-// 8. LANGUAGE BUTTON EVENTS
+// 9. LANGUAGE BUTTON EVENTS
 // =====================================
 
 languageButtons.forEach(function (button) {
-
     button.addEventListener("click", function () {
-
-        const languageKey = button.dataset.language;
-
-        showLanguageChapters(languageKey);
-
+        showLanguageChapters(button.dataset.language);
     });
-
 });
 
-
 // =====================================
-// 9. BACK TO CATEGORIES BUTTON
+// 10. BACK TO LANGUAGE CATEGORIES
 // =====================================
 
 if (backToLanguages) {
-
     backToLanguages.addEventListener("click", function () {
-
-        lectureSection.hidden = true;
-
-        if (selectedCourse === "programming") {
-
-            languageSection.hidden = false;
-
-        } else if (selectedCourse === "web") {
-
-            webDevelopmentSection.hidden = false;
-
+        if (languageLecturesSection) {
+            languageLecturesSection.hidden = true;
         }
 
-    });
+        if (selectedCourse === "programming" && programmingSection) {
+            programmingSection.hidden = false;
+        }
 
+        if (selectedCourse === "web" && webDevelopmentSection) {
+            webDevelopmentSection.hidden = false;
+        }
+    });
 }
 
-
 // =====================================
-// 10. SHOW CORRECT COURSE SECTION
+// 11. SHOW CORRECT COURSE SECTION
 // =====================================
 
-if (languageSection) {
-
-    languageSection.hidden =
-        selectedCourse !== "programming";
-
+if (programmingSection) {
+    programmingSection.hidden = selectedCourse !== "programming";
 }
 
 if (webDevelopmentSection) {
-
-    webDevelopmentSection.hidden =
-        selectedCourse !== "web";
-
+    webDevelopmentSection.hidden = selectedCourse !== "web";
 }
 
-if (lectureSection) {
-
-    lectureSection.hidden = true;
-
+if (languageLecturesSection) {
+    languageLecturesSection.hidden = true;
 }
-
 
 // =====================================
-// 11. WATCH COMPLETE COURSE
+// 12. WATCH COMPLETE COURSE
 // =====================================
 
 if (watchCompleteCourse) {
-
     watchCompleteCourse.addEventListener("click", function () {
-
         const language = languageData[activeLanguageKey];
 
         if (language && language.playlistUrl) {
-
-            window.open(language.playlistUrl, "_blank");
-
+            window.open(
+                language.playlistUrl,
+                "_blank",
+                "noopener,noreferrer"
+            );
         }
-
     });
-
 }
 
+// =====================================
+// 13. CAMPUS RECRUITMENT TRAINING
+// =====================================
 
-console.log("LearnHub Course Details Loaded!");
+const placementTopics = [
+    {
+        title: "Quantitative Aptitude",
+        chapters: [
+            "Number System",
+            "Percentage",
+            "Profit and Loss",
+            "Time and Work",
+            "Time Speed and Distance",
+            "Ratio and Proportion",
+            "Simple and Compound Interest"
+        ]
+    },
+    {
+        title: "Logical Reasoning",
+        chapters: [
+            "Number and Letter Series",
+            "Coding and Decoding",
+            "Blood Relations",
+            "Direction Sense",
+            "Seating Arrangement",
+            "Syllogism",
+            "Puzzles"
+        ]
+    },
+    {
+        title: "Verbal Ability",
+        chapters: [
+            "Grammar Basics",
+            "Vocabulary",
+            "Reading Comprehension",
+            "Sentence Correction",
+            "Para Jumbles"
+        ]
+    },
+    {
+        title: "Communication and Interview",
+        chapters: [
+            "Self Introduction",
+            "Group Discussion",
+            "Interview Preparation",
+            "Resume Preparation",
+            "HR Interview Questions",
+            "Technical Interview Preparation"
+        ]
+    }
+];
+
+function createPlacementSection() {
+    const main = document.querySelector(".course-details-content");
+
+    if (!main || selectedCourse !== "placement") return;
+
+    const section = document.createElement("section");
+    section.className = "course-learning-section";
+    section.id = "placementSection";
+
+    const heading = document.createElement("div");
+    heading.className = "section-heading";
+
+    const title = document.createElement("h2");
+    title.textContent = "Placement Preparation";
+
+    const description = document.createElement("p");
+    description.textContent =
+        "Choose a topic and explore related learning lectures.";
+
+    heading.append(title, description);
+    section.appendChild(heading);
+
+    const grid = document.createElement("div");
+    grid.className = "language-grid";
+
+    placementTopics.forEach(function (topic) {
+        const card = document.createElement("div");
+        card.className = "language-card";
+
+        const topicTitle = document.createElement("h3");
+        topicTitle.textContent = topic.title;
+
+        const topicDescription = document.createElement("p");
+        topicDescription.textContent =
+            topic.chapters.length + " topics available";
+
+        const button = document.createElement("button");
+        button.className = "language-btn";
+        button.type = "button";
+        button.textContent = "Explore Topics";
+
+        button.addEventListener("click", function () {
+            showPlacementTopics(topic);
+        });
+
+        card.append(topicTitle, topicDescription, button);
+        grid.appendChild(card);
+    });
+
+    section.appendChild(grid);
+    main.appendChild(section);
+}
+
+function showPlacementTopics(topic) {
+    const main = document.querySelector(".course-details-content");
+    if (!main) return;
+
+    let lectureSection = document.getElementById("placementLecturesSection");
+
+    if (!lectureSection) {
+        lectureSection = document.createElement("section");
+        lectureSection.id = "placementLecturesSection";
+        lectureSection.className = "language-lectures-section";
+        main.appendChild(lectureSection);
+    }
+
+    lectureSection.replaceChildren();
+
+    const backButton = document.createElement("button");
+    backButton.className = "back-language-btn";
+    backButton.type = "button";
+    backButton.textContent = "← Back to Placement Topics";
+
+    backButton.addEventListener("click", function () {
+        lectureSection.hidden = true;
+        document.getElementById("placementSection").hidden = false;
+    });
+
+    const title = document.createElement("h2");
+    title.textContent = topic.title;
+
+    const list = document.createElement("div");
+    list.className = "chapter-list";
+
+    topic.chapters.forEach(function (chapter, index) {
+        const card = document.createElement("div");
+        card.className = "chapter-card";
+
+        const heading = document.createElement("h3");
+        heading.textContent = "Topic " + (index + 1) + ": " + chapter;
+
+        const button = document.createElement("button");
+        button.className = "watch-lecture-btn";
+        button.type = "button";
+        button.textContent = "Watch on YouTube";
+
+        button.addEventListener("click", function () {
+            openYouTubeSearch(
+                chapter + " placement preparation tutorial"
+            );
+        });
+
+        card.append(heading, button);
+        list.appendChild(card);
+    });
+
+    lectureSection.append(backButton, title, list);
+    lectureSection.hidden = false;
+
+    document.getElementById("placementSection").hidden = true;
+}
+
+createPlacementSection();
+
+console.log("LearnHub Course Details Initialized!");

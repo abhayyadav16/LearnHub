@@ -1,7 +1,20 @@
 
+"use strict";
+
+// =========================================
+// LEARNHUB - COMPUTER SCIENCE FUNDAMENTALS
+// 8 SEMESTERS
+// =========================================
+
+
+// =========================================
+// 1. SUBJECT UNIT DATA
+// =========================================
+
 const subjectUnitData = {
 
-    // Semester 3
+    // SEMESTER 3
+
     "Data Structure": [
         "Introduction to Data Structures and Arrays",
         "Linked Lists",
@@ -35,9 +48,7 @@ const subjectUnitData = {
     ],
 
 
-    // =========================
     // SEMESTER 4
-    // =========================
 
     "Mathematics-III": [
         "Probability and Random Variables",
@@ -103,9 +114,8 @@ const subjectUnitData = {
         "Contemporary Applications of Indian Knowledge"
     ],
 
-    // =========================
+
     // SEMESTER 5
-    // =========================
 
     "Theory of Computation": [
         "Finite Automata and Regular Languages",
@@ -123,9 +133,8 @@ const subjectUnitData = {
         "Transactions, Concurrency and Recovery"
     ],
 
-    // =========================
+
     // SEMESTER 6
-    // =========================
 
     "Machine Learning": [
         "Introduction to Machine Learning",
@@ -143,9 +152,8 @@ const subjectUnitData = {
         "Application Layer and Network Security"
     ],
 
-    // =========================
+
     // SEMESTER 7
-    // =========================
 
     "Software Architectures": [
         "Introduction to Software Architecture",
@@ -155,9 +163,8 @@ const subjectUnitData = {
         "Architecture Evaluation and Documentation"
     ],
 
-    // =========================
+
     // SEMESTER 8
-    // =========================
 
     "Internet of Things": [
         "Introduction to Internet of Things",
@@ -168,9 +175,7 @@ const subjectUnitData = {
     ],
 
 
-    // =========================
     // PRACTICAL SUBJECTS / LABS
-    // =========================
 
     "Data Structure Lab": [
         "Array Operations and Searching",
@@ -255,13 +260,14 @@ const subjectUnitData = {
 };
 
 
-/* =========================================
-   LEARNHUB - COMPUTER SCIENCE FUNDAMENTALS
-   8 SEMESTERS
-========================================= */
+// =========================================
+// 2. SEMESTER DATA
+// =========================================
 
 (function () {
+
     const semesterData = {
+
         1: [
             "Engineering Chemistry",
             "Mathematics-I",
@@ -270,6 +276,7 @@ const subjectUnitData = {
             "Engineering Graphics",
             "Manufacturing Practices"
         ],
+
         2: [
             "Engineering Physics",
             "Mathematics-II",
@@ -278,72 +285,83 @@ const subjectUnitData = {
             "Basic Computer Engineering",
             "Language Lab and Seminars"
         ],
-        
-3: [
-    "Discrete Structure",
-    "Data Structure",
-    "Digital System",
-    "Object Oriented Programming and Methodology",
-    "Energy and Environmental Engineering",
-    "Data Structure Lab",
-    "Digital System Lab",
-    "OOPM Lab"
-],
 
-        
-4: [
-    "Mathematics-III",
-    "Analysis and Design of Algorithms",
-    "Software Engineering",
-    "Computer Organization and Architecture",
-    "Operating Systems",
-    "Programming Practices",
-    "Internship-II",
-    "Cyber Security",
-    "Indian Knowledge System"
-],
+        3: [
+            "Discrete Structure",
+            "Data Structure",
+            "Digital System",
+            "Object Oriented Programming and Methodology",
+            "Energy and Environmental Engineering",
+            "Data Structure Lab",
+            "Digital System Lab",
+            "OOPM Lab"
+        ],
 
-5: [
-    "Theory of Computation",
-    "Database Management Systems",
-    "Departmental Elective",
-    "Open Elective",
-    "Linux Lab",
-    "Python Programming Lab",
-    "Internship-II Evaluation",
-    "Minor Project-I"
-],
+        4: [
+            "Mathematics-III",
+            "Analysis and Design of Algorithms",
+            "Software Engineering",
+            "Computer Organization and Architecture",
+            "Operating Systems",
+            "Programming Practices",
+            "Internship-II",
+            "Cyber Security",
+            "Indian Knowledge System"
+        ],
 
-6: [
-    "Machine Learning",
-    "Computer Networks",
-    "Departmental Elective",
-    "Open Elective",
-    "Data Analytics Lab",
-    "Skill Development Lab",
-    "Internship-III",
-    "Minor Project-II"
-],
+        5: [
+            "Theory of Computation",
+            "Database Management Systems",
+            "Departmental Elective",
+            "Open Elective",
+            "Linux Lab",
+            "Python Programming Lab",
+            "Internship-II Evaluation",
+            "Minor Project-I"
+        ],
 
-7: [
-    "Software Architectures",
-    "Departmental Elective",
-    "Open Elective",
-    "Departmental Elective Lab",
-    "Open Elective Lab",
-    "Major Project-I",
-    "Internship-III Evaluation"
-],
+        6: [
+            "Machine Learning",
+            "Computer Networks",
+            "Departmental Elective",
+            "Open Elective",
+            "Data Analytics Lab",
+            "Skill Development Lab",
+            "Internship-III",
+            "Minor Project-II"
+        ],
 
-8: [
-    "Internet of Things",
-    "Departmental Elective",
-    "Open Elective",
-    "Departmental / Open Elective Lab",
-    "Major Project-II"
-]
+        7: [
+            "Software Architectures",
+            "Departmental Elective",
+            "Open Elective",
+            "Departmental Elective Lab",
+            "Open Elective Lab",
+            "Major Project-I",
+            "Internship-III Evaluation"
+        ],
+
+        8: [
+            "Internet of Things",
+            "Departmental Elective",
+            "Open Elective",
+            "Departmental / Open Elective Lab",
+            "Major Project-II"
+        ]
 
     };
+
+
+    // =====================================
+    // 2.1 SHARE SEMESTER DATA WITH DASHBOARD
+    // =====================================
+
+    window.learnHubSemesterData = semesterData;
+
+
+    // =====================================
+    // 3. GET HTML ELEMENTS
+    // =====================================
 
     const fundamentalsSection =
         document.getElementById("fundamentalsSection");
@@ -375,24 +393,47 @@ const subjectUnitData = {
     const watchSubjectCourse =
         document.getElementById("watchSubjectCourse");
 
+
+    // =====================================
+    // 4. CHECK HTML ELEMENTS
+    // =====================================
+
     if (
         !fundamentalsSection ||
         !semesterSection ||
-        !subjectSection
+        !subjectSection ||
+        !semesterTitle ||
+        !subjectTitle ||
+        !subjectList ||
+        !subjectChapterList
     ) {
-        console.error("Fundamentals HTML sections not found.");
         return;
     }
 
-    const params = new URLSearchParams(window.location.search);
-    const selectedCourse = params.get("course");
+
+    // =====================================
+    // 5. CHECK SELECTED COURSE
+    // =====================================
+
+    const params =
+        new URLSearchParams(window.location.search);
+
+    const selectedCourse =
+        params.get("course");
 
     if (selectedCourse !== "core") {
+
         fundamentalsSection.hidden = true;
         semesterSection.hidden = true;
         subjectSection.hidden = true;
+
         return;
     }
+
+
+    // =====================================
+    // 6. INITIAL DISPLAY
+    // =====================================
 
     fundamentalsSection.hidden = false;
     semesterSection.hidden = true;
@@ -401,142 +442,279 @@ const subjectUnitData = {
     let activeSemester = 1;
     let activeSubject = "";
 
+
+    // =====================================
+    // 7. YOUTUBE LINK HELPERS
+    // =====================================
+
     function makeYouTubeLink(query) {
-        return "https://www.youtube.com/results?search_query=" 
-        +encodeURIComponent(query);
+
+        return "https://www.youtube.com/results?search_query="
+            + encodeURIComponent(query);
+
     }
 
+
     function makeYouTubePlaylistLink(query) {
-    return "https://www.youtube.com/results?search_query="
-        + encodeURIComponent(query)
-        + "&sp=EgIQAw%3D%3D";
-}
+
+        return "https://www.youtube.com/results?search_query="
+            + encodeURIComponent(query)
+            + "&sp=EgIQAw%3D%3D";
+
+    }
+
 
     function createLinkButton(text, url) {
-        const button = document.createElement("button");
+
+        const button =
+            document.createElement("button");
+
         button.className = "watch-lecture-btn";
+        button.type = "button";
         button.textContent = text;
 
         button.addEventListener("click", function () {
-            window.open(url, "_blank", "noopener,noreferrer");
+
+            window.open(
+                url,
+                "_blank",
+                "noopener,noreferrer"
+            );
+
         });
 
         return button;
+
     }
 
-    // Semester buttons
+
+    // =====================================
+    // 8. BACK TO SEMESTERS
+    // =====================================
+
+    if (backToSemesters) {
+
+        backToSemesters.addEventListener("click", function () {
+
+            subjectSection.hidden = true;
+            semesterSection.hidden = true;
+            fundamentalsSection.hidden = false;
+
+        });
+
+    }
+
+
+    // =====================================
+    // 9. BACK TO SUBJECTS
+    // =====================================
+
+    if (backToSubjects) {
+
+        backToSubjects.addEventListener("click", function () {
+
+            subjectSection.hidden = true;
+            semesterSection.hidden = false;
+            fundamentalsSection.hidden = true;
+
+        });
+
+    }
+
+
+    // =====================================
+    // 10. SEMESTER BUTTON EVENTS
+    // =====================================
+
     document.querySelectorAll(".semester-btn").forEach(function (button) {
+
         button.addEventListener("click", function () {
-            activeSemester = Number(button.dataset.semester);
+
+            activeSemester =
+                Number(button.dataset.semester);
+
+            const subjects =
+                semesterData[activeSemester] || [];
 
             semesterTitle.textContent =
                 "Semester " + activeSemester + " Subjects";
 
-            subjectList.innerHTML = "";
+            subjectList.replaceChildren();
 
-            semesterData[activeSemester].forEach(function (subject) {
-                const card = document.createElement("div");
+            subjects.forEach(function (subject) {
+
+                const card =
+                    document.createElement("div");
+
                 card.className = "chapter-card";
 
-                const heading = document.createElement("h3");
+                const heading =
+                    document.createElement("h3");
+
                 heading.textContent = subject;
 
-                const exploreButton = document.createElement("button");
+                const exploreButton =
+                    document.createElement("button");
+
                 exploreButton.className = "watch-lecture-btn";
+                exploreButton.type = "button";
                 exploreButton.textContent = "Explore YouTube Lectures";
 
                 exploreButton.addEventListener("click", function () {
+
                     showSubject(subject);
+
                 });
 
-                card.appendChild(heading);
-                card.appendChild(exploreButton);
+                card.append(heading, exploreButton);
+
                 subjectList.appendChild(card);
+
             });
 
             fundamentalsSection.hidden = true;
             subjectSection.hidden = true;
             semesterSection.hidden = false;
+
         });
+
     });
 
-    
 
+    // =====================================
+    // 11. SHOW SUBJECT CHAPTERS
+    // =====================================
 
-function showSubject(subject) {
-    activeSubject = subject;
-    subjectTitle.textContent = subject;
+    function showSubject(subject) {
 
-    subjectChapterList.innerHTML = "";
+        activeSubject = subject;
 
-    // Get subject-specific unit names
-    const units = subjectUnitData[subject] || [
-        "Unit 1",
-        "Unit 2",
-        "Unit 3",
-        "Unit 4",
-        "Unit 5"
-    ];
+        subjectTitle.textContent = subject;
 
-    // Display unit cards
-    units.forEach(function (unitName, index) {
-        const card = document.createElement("div");
-        card.className = "chapter-card";
+        subjectChapterList.replaceChildren();
 
-        const heading = document.createElement("h3");
-        heading.textContent =
-            "Unit " + (index + 1) + ": " + unitName;
+        const units =
+            subjectUnitData[subject];
 
-        const description = document.createElement("p");
-        description.textContent =
-            "Learn " + unitName + " with YouTube lectures.";
+        if (units && units.length > 0) {
 
-        const lectureButton = createLinkButton(
-            "Watch Unit " + (index + 1),
-            makeYouTubeLink(
-                subject + " " + unitName + " RGPV lectures"
-            )
-        );
+            units.forEach(function (unitName, index) {
 
-        card.appendChild(heading);
-        card.appendChild(description);
-        card.appendChild(lectureButton);
+                const card =
+                    document.createElement("div");
 
-        subjectChapterList.appendChild(card);
-    });
+                card.className = "chapter-card";
 
-    semesterSection.hidden = true;
-    fundamentalsSection.hidden = true;
-    subjectSection.hidden = false;
-}
+                const info =
+                    document.createElement("div");
 
+                const heading =
+                    document.createElement("h3");
 
+                heading.textContent =
+                    "Unit " + (index + 1) + ": " + unitName;
 
+                const description =
+                    document.createElement("p");
 
-    // Complete course
-    watchSubjectCourse.addEventListener("click", function () {
-    if (activeSubject) {
-        const playlistUrl = makeYouTubePlaylistLink(
-            activeSubject + " RGPV BTech CSE complete course"
-        );
+                description.textContent =
+                    "Explore lectures for this unit.";
 
-        window.open(
-            playlistUrl,
-            "_blank",
-            "noopener,noreferrer"
-        );
+                const lectureButton =
+                    createLinkButton(
+                        "Watch Unit " + (index + 1),
+                        makeYouTubeLink(
+                            subject + " " + unitName + " RGPV BTech CSE"
+                        )
+                    );
+
+                info.append(heading, description);
+
+                card.append(info, lectureButton);
+
+                subjectChapterList.appendChild(card);
+
+            });
+
+        } else {
+
+            const card =
+                document.createElement("div");
+
+            card.className = "chapter-card";
+
+            const heading =
+                document.createElement("h3");
+
+            heading.textContent =
+                "Unit-wise syllabus not added yet";
+
+            const description =
+                document.createElement("p");
+
+            description.textContent =
+                "Explore the subject syllabus and available lectures.";
+
+            const button =
+                createLinkButton(
+                    "Find Syllabus and Lectures",
+                    makeYouTubeLink(
+                        subject + " RGPV BTech CSE syllabus lectures"
+                    )
+                );
+
+            card.append(heading, description, button);
+
+            subjectChapterList.appendChild(card);
+
+        }
+
+        semesterSection.hidden = true;
+        fundamentalsSection.hidden = true;
+        subjectSection.hidden = false;
+
     }
-});
 
-    // Back buttons
-    backToSemesters.addEventListener("click", function () {
-    subjectSection.hidden = true;
-    semesterSection.hidden = true;
-    fundamentalsSection.hidden = false;
-});
 
-    backToSubjects.addEventListener("click", function () {
-        subjectSection.hidden = true;
-        semesterSection.hidden = false;
-    });
+    // =====================================
+    // 12. OPEN SUBJECT FROM DASHBOARD LINK
+    // =====================================
+
+    const requestedSemester =
+        Number(params.get("semester"));
+
+    const requestedSubject =
+        params.get("subject");
+
+    if (
+        requestedSemester >= 1 &&
+        requestedSemester <= 8
+    ) {
+
+        const semesterButton = document.querySelector(
+            '.semester-btn[data-semester="' + requestedSemester + '"]'
+        );
+
+        if (semesterButton) {
+
+            semesterButton.click();
+
+            if (requestedSubject) {
+
+                const availableSubjects =
+                    semesterData[requestedSemester] || [];
+
+                if (availableSubjects.includes(requestedSubject)) {
+                    showSubject(requestedSubject);
+                }
+
+            }
+
+        }
+
+    }
+
+
+    console.log("LearnHub Fundamentals Initialized Successfully!");
+
 })();

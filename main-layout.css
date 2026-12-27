@@ -3,21 +3,31 @@
    LEARNHUB MAIN LAYOUT CSS
 ========================================== */
 
+/* =====================================
+   1. GLOBAL RESET
+===================================== */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     font-family: Arial, sans-serif;
     background: #f5f7fc;
     color: #20243a;
+    min-height: 100vh;
 }
 
-/* ==========================================
-   TOP NAVBAR
-========================================== */
+
+/* =====================================
+   2. TOP NAVBAR
+===================================== */
 
 .top-navbar {
     position: fixed;
@@ -25,35 +35,49 @@ body {
     left: 0;
     width: 100%;
     height: 70px;
+
     background: #ffffff;
+
     display: flex;
     align-items: center;
+
     padding: 0 25px;
     gap: 22px;
+
     box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+
     z-index: 1002;
 }
 
 .hamburger-btn {
     width: 42px;
     height: 42px;
+
     border: none;
     background: #f0f3ff;
     color: #315cf5;
+
     border-radius: 9px;
+
     font-size: 19px;
     cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .navbar-brand {
     font-size: 23px;
     font-weight: bold;
+
     color: #315cf5;
     text-decoration: none;
 }
 
 .navbar-right {
     margin-left: auto;
+
     display: flex;
     align-items: center;
     gap: 22px;
@@ -69,32 +93,65 @@ body {
 .navbar-avatar {
     width: 40px;
     height: 40px;
+
     border: none;
     border-radius: 50%;
+
     background: #f0f3ff;
     color: #315cf5;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     font-size: 17px;
     cursor: pointer;
     text-decoration: none;
 }
 
-/* ==========================================
-   SIDEBAR
-========================================== */
+/* Navbar profile image */
+
+.navbar-avatar {
+    width: 34px;
+    height: 34px;
+
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.navbar-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+/* =====================================
+   3. SIDEBAR
+===================================== */
 
 .learnhub-sidebar {
     position: fixed;
+
     top: 70px;
     left: 0;
+
     width: 270px;
     height: calc(100vh - 70px);
-    background: linear-gradient(180deg, #172554, #101a3a);
+    height: calc(100dvh - 70px);
+
+    background: linear-gradient(
+        180deg,
+        #172554,
+        #101a3a
+    );
+
     color: white;
+
     padding: 22px 15px;
+
     overflow-y: auto;
+    overscroll-behavior: contain;
 
     transform: translateX(-100%);
     transition: transform 0.3s ease;
@@ -106,23 +163,39 @@ body {
     transform: translateX(0);
 }
 
-/* ==========================================
-   PROFILE
-========================================== */
+/* Sidebar scrollbar */
+
+.learnhub-sidebar::-webkit-scrollbar {
+    width: 5px;
+}
+
+.learnhub-sidebar::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 10px;
+}
+
+
+/* =====================================
+   4. STUDENT PROFILE
+===================================== */
 
 .sidebar-profile {
     display: flex;
     align-items: center;
     gap: 12px;
+
     padding: 10px 5px 20px;
+
     border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-/* Sidebar Profile Photo */
+/* Sidebar profile photo */
+
 .student-avatar {
     width: 45px;
     height: 45px;
     min-width: 45px;
+
     border-radius: 50%;
     overflow: hidden;
 }
@@ -133,27 +206,18 @@ body {
     object-fit: cover;
 }
 
-/* Top Navbar Profile Photo */
-.navbar-avatar {
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    overflow: hidden;
-}
-
-.navbar-avatar img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
+/* Student details */
 
 .student-details {
     min-width: 0;
+    flex: 1;
 }
 
 .student-details h2 {
     font-size: 14px;
     margin-bottom: 6px;
+
+    overflow-wrap: anywhere;
 }
 
 .student-details p {
@@ -164,10 +228,17 @@ body {
 
 .student-details a {
     display: inline-block;
+
     margin-top: 6px;
+
     font-size: 11px;
     color: #91b4ff;
+
     text-decoration: none;
+}
+
+.student-details a:hover {
+    text-decoration: underline;
 }
 
 .profile-arrow {
@@ -175,28 +246,37 @@ body {
     font-size: 12px;
 }
 
-/* ==========================================
-   SEARCH
-========================================== */
+
+/* =====================================
+   5. SIDEBAR SEARCH
+===================================== */
 
 .sidebar-search {
     height: 42px;
+
     display: flex;
     align-items: center;
     gap: 10px;
+
     padding: 0 12px;
     margin: 20px 0;
+
     background: rgba(255, 255, 255, 0.1);
+
     border-radius: 8px;
     color: #c7d2fe;
 }
 
 .sidebar-search input {
     width: 100%;
+    min-width: 0;
+
     border: none;
     outline: none;
+
     background: transparent;
     color: white;
+
     font-size: 12px;
 }
 
@@ -204,9 +284,10 @@ body {
     color: #b4bfdc;
 }
 
-/* ==========================================
-   SIDEBAR MENU
-========================================== */
+
+/* =====================================
+   6. SIDEBAR MENU
+===================================== */
 
 .sidebar-section {
     margin-bottom: 23px;
@@ -214,8 +295,10 @@ body {
 
 .sidebar-section h3 {
     color: #8f9dc5;
+
     font-size: 10px;
     letter-spacing: 1px;
+
     margin: 0 0 10px 10px;
 }
 
@@ -223,18 +306,28 @@ body {
     display: flex;
     align-items: center;
     gap: 13px;
+
     min-height: 43px;
+
     padding: 11px 12px;
     margin-bottom: 5px;
+
     color: #d5def7;
     text-decoration: none;
+
     border-radius: 8px;
+
     font-size: 13px;
-    transition: 0.2s ease;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease;
 }
 
 .sidebar-link i {
     width: 18px;
+    flex-shrink: 0;
+
     text-align: center;
     font-size: 15px;
 }
@@ -249,28 +342,36 @@ body {
     display: none !important;
 }
 
-/* ==========================================
-   SIGN OUT
-========================================== */
+
+/* =====================================
+   7. SIGN OUT
+===================================== */
 
 .sidebar-bottom {
     margin-top: 25px;
     padding-top: 15px;
+
     border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .sidebar-signout {
     width: 100%;
+
     display: flex;
     align-items: center;
     gap: 13px;
+
     padding: 12px;
+
     background: transparent;
     border: none;
+
     color: #ffb4b4;
+
     font-size: 13px;
     cursor: pointer;
     text-align: left;
+
     border-radius: 8px;
 }
 
@@ -278,35 +379,42 @@ body {
     background: rgba(255, 255, 255, 0.1);
 }
 
-/* ==========================================
-   PUSH LAYOUT - DESKTOP
-========================================== */
+
+/* =====================================
+   8. DASHBOARD CONTENT - DESKTOP
+===================================== */
 
 .dashboard-content {
     width: 100%;
+
     margin-left: 0;
     padding-top: 100px;
+
     transition:
         margin-left 0.3s ease,
         width 0.3s ease;
 }
 
-/* Sidebar open: push dashboard */
+/* Push dashboard when sidebar opens */
 
 body.sidebar-open .dashboard-content {
     margin-left: 270px;
     width: calc(100% - 270px);
 }
 
-/* Overlay is not needed on desktop */
+
+/* =====================================
+   9. SIDEBAR OVERLAY
+===================================== */
 
 .sidebar-overlay {
     display: none;
 }
 
-/* ==========================================
-   MOBILE RESPONSIVE
-========================================== */
+
+/* =====================================
+   10. TABLET AND MOBILE
+===================================== */
 
 @media (max-width: 700px) {
 
@@ -332,30 +440,53 @@ body.sidebar-open .dashboard-content {
         z-index: 1004;
     }
 
-    /* On small screens use overlay instead of push */
+    /* Do not push page content on mobile */
 
     body.sidebar-open .dashboard-content {
         margin-left: 0;
         width: 100%;
     }
 
+    /* Mobile overlay */
+
     .sidebar-overlay.show {
         display: block;
+
         position: fixed;
         inset: 70px 0 0;
+
         background: rgba(0, 0, 0, 0.45);
+
         z-index: 1003;
     }
 }
 
-/* ==========================================
-   REDUCED MOTION
-========================================== */
+
+/* =====================================
+   11. KEYBOARD ACCESSIBILITY
+===================================== */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+    outline: 2px solid #7da2ff;
+    outline-offset: 3px;
+}
+
+
+/* =====================================
+   12. REDUCED MOTION
+===================================== */
 
 @media (prefers-reduced-motion: reduce) {
 
+    html {
+        scroll-behavior: auto;
+    }
+
     .learnhub-sidebar,
-    .dashboard-content {
+    .dashboard-content,
+    .sidebar-link {
         transition: none;
     }
 }

@@ -173,7 +173,8 @@ input {
 
 /* 9. FORM HEADING */
 
-.auth-form h2 {
+#loginForm h2,
+#signupForm h2 {
     text-align: center;
     font-size: 24px;
     margin-bottom: 8px;
@@ -250,14 +251,17 @@ input {
     accent-color: var(--primary);
 }
 
-.forgot-password {
+/* Supports both the existing class and HTML ID. */
+.forgot-password,
+#forgotPassword {
     color: var(--primary);
     text-decoration: none;
     font-size: 12px;
     font-weight: 600;
 }
 
-.forgot-password:hover {
+.forgot-password:hover,
+#forgotPassword:hover {
     text-decoration: underline;
 }
 
@@ -415,7 +419,17 @@ input {
 }
 
 
-/* 16. RESPONSIVE DESIGN */
+/* 16. KEYBOARD ACCESSIBILITY */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 3px;
+}
+
+
+/* 17. RESPONSIVE DESIGN */
 
 @media (max-width: 600px) {
 
@@ -441,7 +455,8 @@ input {
         padding: 24px 20px;
     }
 
-    .auth-form h2 {
+    #loginForm h2,
+    #signupForm h2 {
         font-size: 21px;
     }
 
